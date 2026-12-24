@@ -1,0 +1,87 @@
+﻿{
+    "run_id":  "5feb37b7ce0047929f745b7d1f8babcb",
+    "experiment_id":  "1",
+    "status":  "FINISHED",
+    "artifact_uri":  "/mlflow/artifacts/1/5feb37b7ce0047929f745b7d1f8babcb/artifacts",
+    "metrics":  [
+                    {
+                        "key":  "accuracy",
+                        "value":  0.7264150943396226,
+                        "step":  0
+                    },
+                    {
+                        "key":  "f1",
+                        "value":  0.712629469499167,
+                        "step":  0
+                    },
+                    {
+                        "key":  "fn",
+                        "value":  20.0,
+                        "step":  0
+                    },
+                    {
+                        "key":  "fp",
+                        "value":  9.0,
+                        "step":  0
+                    },
+                    {
+                        "key":  "precision_high_risk",
+                        "value":  0.6538461538461539,
+                        "step":  0
+                    },
+                    {
+                        "key":  "recall_high_risk",
+                        "value":  0.4594594594594595,
+                        "step":  0
+                    },
+                    {
+                        "key":  "roc_auc",
+                        "value":  0.7015276145710928,
+                        "step":  0
+                    },
+                    {
+                        "key":  "tn",
+                        "value":  60.0,
+                        "step":  0
+                    },
+                    {
+                        "key":  "tp",
+                        "value":  17.0,
+                        "step":  0
+                    }
+                ],
+    "params":  [
+                   {
+                       "key":  "algorithm",
+                       "value":  "RandomForestClassifier_v2"
+                   },
+                   {
+                       "key":  "data_origin",
+                       "value":  "synthetic"
+                   },
+                   {
+                       "key":  "dataset_version",
+                       "value":  "synthetic_v2"
+                   },
+                   {
+                       "key":  "roc_auc_reliable",
+                       "value":  "1"
+                   },
+                   {
+                       "key":  "shuffle_partitions",
+                       "value":  "4"
+                   },
+                   {
+                       "key":  "split_strategy",
+                       "value":  "shipment_id_hash_80_20"
+                   },
+                   {
+                       "key":  "test_rows",
+                       "value":  "106"
+                   },
+                   {
+                       "key":  "train_rows",
+                       "value":  "494"
+                   }
+               ]
+}

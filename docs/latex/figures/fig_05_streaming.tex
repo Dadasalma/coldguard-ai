@@ -1,0 +1,18 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=0.9cm and 1.0cm, >=Stealth]
+    \node[cgbox] (k) {Kafka\\Consumer};
+    \node[cgbox, right=of k, fill=emsiBlue!12] (fb) {foreachBatch};
+    \node[cgbox, above right=0.5cm and 1.0cm of fb, fill=emsiTeal!12] (sl) {Silver Anti-Join\\(event\_id)};
+    \node[cgbox, below right=0.5cm and 1.0cm of fb, fill=red!8, draw=red!50!black] (qr) {Quarantine\\(partition/offset)};
+    \node[cgbox, left=of k] (br) {Bronze\\append-only};
+    \node[cgbox, below=of fb] (ck) {Checkpoint\\Recovery};
+    \draw[cgarrow] (br) -- (k);
+    \draw[cgarrow] (k) -- (fb);
+    \draw[cgarrow] (fb) -- (sl);
+    \draw[cgarrow] (fb) -- (qr);
+    \draw[cgarrow, dashed] (ck) -- (fb);
+  \end{tikzpicture}
+  \caption{Pipeline streaming reel : Kafka Consumer, foreachBatch, anti-join Silver, quarantaine idempotente et reprise sur checkpoint.}
+  \label{fig:streaming_recovery}
+\end{figure}

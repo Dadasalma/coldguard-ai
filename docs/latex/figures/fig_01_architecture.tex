@@ -1,0 +1,22 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=1.0cm and 1.2cm, >=Stealth]
+    \node[cgbox, fill=emsiBlue!10] (src) {Sources\\PostgreSQL + IoT};
+    \node[cgbox, right=of src] (cdc) {Debezium\\Connect};
+    \node[cgbox, right=of cdc] (kafka) {Apache Kafka\\3.7};
+    \node[cgbox, below=of kafka, fill=emsiTeal!12] (spark) {Spark 4.0\\Batch \& Stream};
+    \node[cgbox, left=of spark] (delta) {Delta Lakehouse\\Bronze/Silver/Gold};
+    \node[cgbox, left=of delta] (ml) {MLflow 2.14\\RF \& GBT};
+    \node[cgbox, below=of delta] (af) {Airflow 2.10\\DAGs \& Bridge};
+    \node[cgbox, right=of af] (obs) {Grafana \&\\Catalogue};
+    \draw[cgarrow] (src) -- (cdc);
+    \draw[cgarrow] (cdc) -- (kafka);
+    \draw[cgarrow] (kafka) -- (spark);
+    \draw[cgarrow] (spark) -- (delta);
+    \draw[cgarrow] (delta) -- (ml);
+    \draw[cgarrow, dashed] (af.east) -- (obs.west);
+    \draw[cgarrow] (delta.south) -- (obs.north);
+  \end{tikzpicture}
+  \caption{Architecture generale du prototype academique ColdGuard AI.}
+  \label{fig:arch_globale}
+\end{figure}

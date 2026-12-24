@@ -1,0 +1,127 @@
+﻿{
+  "run": {
+    "info": {
+      "run_uuid": "2364c27ed31845fda665a8bca9c053f2",
+      "experiment_id": "1",
+      "run_name": "GBTClassifier_v2_20261221_232621",
+      "user_id": "HP",
+      "status": "FINISHED",
+      "start_time": 1797895736936,
+      "end_time": 1797895737217,
+      "artifact_uri": "/mlflow/artifacts/1/2364c27ed31845fda665a8bca9c053f2/artifacts",
+      "lifecycle_stage": "active",
+      "run_id": "2364c27ed31845fda665a8bca9c053f2"
+    },
+    "data": {
+      "metrics": [
+        {
+          "key": "accuracy",
+          "value": 0.6698113207547169,
+          "timestamp": 1797895737082,
+          "step": 0
+        },
+        {
+          "key": "f1",
+          "value": 0.6570599212108645,
+          "timestamp": 1797895737082,
+          "step": 0
+        },
+        {
+          "key": "precision_high_risk",
+          "value": 0.5357142857142857,
+          "timestamp": 1797895737082,
+          "step": 0
+        },
+        {
+          "key": "recall_high_risk",
+          "value": 0.40540540540540543,
+          "timestamp": 1797895737082,
+          "step": 0
+        },
+        {
+          "key": "tn",
+          "value": 56.0,
+          "timestamp": 1797895737082,
+          "step": 0
+        },
+        {
+          "key": "fp",
+          "value": 13.0,
+          "timestamp": 1797895737082,
+          "step": 0
+        },
+        {
+          "key": "fn",
+          "value": 22.0,
+          "timestamp": 1797895737082,
+          "step": 0
+        },
+        {
+          "key": "tp",
+          "value": 15.0,
+          "timestamp": 1797895737082,
+          "step": 0
+        },
+        {
+          "key": "roc_auc",
+          "value": 0.6792009400705051,
+          "timestamp": 1797895737082,
+          "step": 0
+        }
+      ],
+      "params": [
+        {
+          "key": "algorithm",
+          "value": "GBTClassifier_v2"
+        },
+        {
+          "key": "dataset_version",
+          "value": "synthetic_v2"
+        },
+        {
+          "key": "data_origin",
+          "value": "synthetic"
+        },
+        {
+          "key": "split_strategy",
+          "value": "shipment_id_hash_80_20"
+        },
+        {
+          "key": "shuffle_partitions",
+          "value": "4"
+        },
+        {
+          "key": "roc_auc_reliable",
+          "value": "1"
+        },
+        {
+          "key": "train_rows",
+          "value": "494"
+        },
+        {
+          "key": "test_rows",
+          "value": "106"
+        }
+      ],
+      "tags": [
+        {
+          "key": "mlflow.user",
+          "value": "HP"
+        },
+        {
+          "key": "mlflow.source.name",
+          "value": "-"
+        },
+        {
+          "key": "mlflow.source.type",
+          "value": "LOCAL"
+        },
+        {
+          "key": "mlflow.runName",
+          "value": "GBTClassifier_v2_20261221_232621"
+        }
+      ]
+    },
+    "inputs": {}
+  }
+}

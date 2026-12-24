@@ -1,0 +1,13 @@
+{
+  "gate": "silver_quality_gate",
+  "rules_version": "2026-12-23.v1",
+  "input_path": "/home/jovyan/work/coldguard_stage/lakehouse/silver/telemetry",
+  "format": "delta",
+  "generated_at_utc": "2026-12-23T03:09:13.888707+00:00",
+  "total_rows": 72,
+  "valid_rows": 72,
+  "quarantined_rows": 0,
+  "success_rate": 1.0,
+  "failure_reasons": {},
+  "sample_event_ids_by_reason": {}
+}

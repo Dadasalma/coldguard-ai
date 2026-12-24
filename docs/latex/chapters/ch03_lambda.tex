@@ -1,0 +1,64 @@
+\chapter{Etude et justification de l'architecture Lambda}\label{chap:lambda}
+
+\section{Principe retenu}
+
+L'architecture \textbf{Lambda} \cite{lambda_marz} maintient deux vues
+complementaires des memes donnees :
+
+\begin{itemize}
+  \item la \textbf{couche batch}, qui recalcule l'etat de reference a
+        partir des sources durables (PostgreSQL, Bronze Delta) avec une
+        latence de l'ordre de l'horloge batch ;
+  \item la \textbf{couche speed}, qui produit des vues partielles a
+        faible latence (evenements bruts, scores approximatifs) ;
+  \item la \textbf{couche serving}, materialisee par
+        \texttt{reconcile\_lambda.py}, qui fusionne les deux avec une
+        \textbf{precedence explicite} (batch prioritaire sur speed) et
+        une quarantaine des conflits.
+\end{itemize}
+
+\section{Comparaison des architectures candidates}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparaison des architectures envisagees}
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+Critere & Lambda (retenu) & Kappa & Batch seul \\
+\midrule
+Latence metier & Faible (speed) + coherence (batch) & Faible & Elevee (heures) \\
+Complexite & Double pipeline + reconciliation & Pipeline unique, rejeu complet du topic & Simple \\
+Historique & Recalculable a volonte & Depend du topic & Naturel \\
+Correction & Batch = verite terrain & Rejeu topic & Recalcul \\
+Cas d'usage & Demonstration pedagogique complete & Production stream-first & Reporting \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le choix Lambda est motive pedagogiquement : il rend \emph{visible} la
+tension latence/coherence et materialise la reconciliation --- un
+exercice central du projet. Il n'est pas presente comme optimal pour la
+production.
+
+\section{Mecanisme de reconciliation}
+
+\texttt{spark-jobs/reconciliation/reconcile\_lambda.py} lit les entrees
+batch et speed, joint sur \texttt{event\_id}, elit une source gagnante
+selon un ordre de precedence documente (batch $>$ speed), agrege par
+expedition et quarantaine les enregistrements invalides. Validations
+isolees sur entrees parquet dediees : deux executions identiques
+produisent les memes sorties (idempotence verifiee, 4 evenements
+reconcilies / 3 agregats / 3 quarantaines).
+
+\section{Limites assumees}
+
+\begin{itemize}
+  \item La reconciliation est \emph{post-hoc} : les vues speed peuvent
+        diverger du batch entre deux executions.
+  \item La precedence batch $>$ speed ignore les corrections speed plus
+        recentes --- simplification academique documentee.
+  \item Le batch reste la source de verite ; aucune promesse Kappa
+        n'est faite.
+\end{itemize}
+
+\input{figures/fig_03_lambda.tex}

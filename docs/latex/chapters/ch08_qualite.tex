@@ -1,0 +1,64 @@
+\chapter{Qualite des donnees et Great Expectations}\label{chap:qualite}
+
+\section{Double couche de validation}
+
+\textbf{1. Moteur de regles custom.} Le classifieur
+\texttt{\_first\_reason} (streaming) et le gate batch
+\texttt{silver\_quality\_gate.py} appliquent une vingtaine de regles
+ordonnees : champs requis et identifiants non vides, parsing JSON,
+plausibilite des timestamps (pas d'antiquite $<$ 2020, pas de futur au-
+dela de +1 jour), bornes physiques (temperature $\in[-40,60]$ °C,
+humidite $\in[0,100]$ \%, latitude/longitude, vitesse $\in[0,200]$ km/h,
+duree $\in[0,10080]$ min), domaine des flags binaires, format geohash.
+Chaque rejet porte une raison explicite (17 types observes en fixture).
+
+\textbf{2. Great Expectations 1.25.0 reel} \cite{gx_docs}.
+\texttt{spark-jobs/quality/gx\_silver\_gate.py} utilise l'API fluent GX
+1.x (contexte ephemere, datasource pandas filesystem sur les fichiers
+parquet Silver, \texttt{ValidationDefinition}) avec 13 expectations :
+
+\begin{itemize}
+  \item identite : \texttt{event\_id} non nul et unique,
+        \texttt{shipment\_id} et \texttt{event\_time} non nuls ;
+  \item bornes : temperature, humidite, latitude, longitude,
+        \texttt{duration\_minutes} ;
+  \item domaine : \texttt{is\_thermal\_anomaly} $\in\{0,1\}$,
+        longueur \texttt{geohash\_p5} = 5 ;
+  \item timestamps plausibles (2020--2100) et cardinalite de table.
+\end{itemize}
+
+\section{Resultats verifies}
+
+\begin{table}[htbp]
+\centering
+\caption{Synthese des controles qualite}
+\begin{tabularx}{\linewidth}{Xll}
+\toprule
+Controle & Resultat & Artefact \\
+\midrule
+GX sur \texttt{silver/telemetry} (72 lignes) & \textbf{13/13 expectations} & \texttt{audits/gx\_silver\_report.json} \\
+Gate batch sur Silver & 0 quarantaine, succes 1.0 & \texttt{audits/silver\_quality\_report.json} \\
+Fixture deterministe (24 lignes) & 4 valides / 20 rejetes, 17 raisons & \texttt{\_tmp/quality\_fixtures/} \\
+Transform streaming (test unitaire) & 3 valides / 3 quarantaines & \texttt{test\_bronze\_silver\_transform.py} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Integration pipeline}
+
+Le gate batch est expose via le broker Airflow (job \texttt{silver\_quality},
+report-only). GX tourne en \textbf{report-only} egalement : il mesure et
+rapporte, la quarantaine effective reste assuree par le classifieur
+custom dans le chemin streaming. Les deux couches sont complementaires,
+non redondantes.
+
+\section{Limites}
+
+\begin{itemize}
+  \item Pas de validation d'ordre des evenements ni d'integrite
+        referentielle (lookup dimensions) dans le chemin chaud.
+  \item GX lit les parquet Silver directement : il ne voit ni le
+        quarantine ni la provenance Kafka.
+  \item Les doublons inter-batch sont exclus silencieusement par
+        l'anti-jointure (souhaitable, mais non comptes).
+\end{itemize}

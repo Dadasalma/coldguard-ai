@@ -1,0 +1,612 @@
+{
+  "catalog": "coldguard_data_catalog",
+  "generated_at_utc": "2026-12-24T19:19:49.986844+00:00",
+  "generator": "spark-jobs/ops/generate_catalog.py",
+  "note": "Metadata extracted from Delta _delta_log; row counts approximated by parquet file count. Catalog component only \u2014 no external catalog server (e.g. OpenMetadata/Amundsen) is deployed.",
+  "datasets": [
+    {
+      "name": "gold/dim_carrier",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/gold/dim_carrier",
+      "layer": "Gold",
+      "description": "Business-oriented aggregates for SQL/ML/dashboard.",
+      "owner": "analytics-ml",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"carrier_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"carrier_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"carrier_name\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"carrier_type\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"operational_status\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"effective_from\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"effective_to\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"is_current\",\"type\":\"boolean\",\"nullable\":true,\"metadata\":{}},{\"name\":\"updated_at_utc\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 3,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "seed:build_gold_batch.py UNKNOWN stub only (CDC dims now in repair_v1)",
+        "downstream": [
+          "gold joins"
+        ]
+      }
+    },
+    {
+      "name": "gold/dim_date",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/gold/dim_date",
+      "layer": "Gold",
+      "description": "Business-oriented aggregates for SQL/ML/dashboard.",
+      "owner": "analytics-ml",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"date_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"full_date\",\"type\":\"date\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "seed:generated from event_time",
+        "downstream": [
+          "gold joins"
+        ]
+      }
+    },
+    {
+      "name": "gold/dim_geo_zone",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/gold/dim_geo_zone",
+      "layer": "Gold",
+      "description": "Business-oriented aggregates for SQL/ML/dashboard.",
+      "owner": "analytics-ml",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"geo_zone_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "seed:derived:geohash",
+        "downstream": [
+          "dashboard"
+        ]
+      }
+    },
+    {
+      "name": "gold/dim_product",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/gold/dim_product",
+      "layer": "Gold",
+      "description": "Business-oriented aggregates for SQL/ML/dashboard.",
+      "owner": "analytics-ml",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"product_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"product_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"product_name\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"product_category\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"min_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"max_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"storage_requirements\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"effective_from\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"effective_to\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"is_current\",\"type\":\"boolean\",\"nullable\":true,\"metadata\":{}},{\"name\":\"updated_at_utc\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 3,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "seed:build_gold_batch.py UNKNOWN stub only (CDC dims now in repair_v1)",
+        "downstream": [
+          "gold joins"
+        ]
+      }
+    },
+    {
+      "name": "gold/dim_truck",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/gold/dim_truck",
+      "layer": "Gold",
+      "description": "Business-oriented aggregates for SQL/ML/dashboard.",
+      "owner": "analytics-ml",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_sk\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "seed:fact_telemetry distinct truck_id",
+        "downstream": [
+          "gold joins"
+        ]
+      }
+    },
+    {
+      "name": "gold/fact_shipments",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/gold/fact_shipments",
+      "layer": "Gold",
+      "description": "Business-oriented aggregates for SQL/ML/dashboard.",
+      "owner": "analytics-ml",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"date_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"avg_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"min_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"max_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"telemetry_count\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"anomaly_count\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"excursion_rate\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "seed:aggregation of silver/telemetry",
+        "downstream": [
+          "dashboard",
+          "kpi:KPI_1,KPI_2,KPI_5,KPI_7,KPI_8"
+        ]
+      }
+    },
+    {
+      "name": "gold/fact_spoilage_risk",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/gold/fact_spoilage_risk",
+      "layer": "Gold",
+      "description": "Business-oriented aggregates for SQL/ML/dashboard.",
+      "owner": "analytics-ml",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"date_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"avg_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"max_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"excursion_rate\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"anomaly_count\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"high_spoilage_risk_label\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"label_origin\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "seed:fact_shipments + synthetic_rule_v1 label",
+        "downstream": [
+          "dashboard",
+          "kpi:KPI_3,KPI_4,KPI_6,KPI_7,KPI_9",
+          "ml:features (canonical, superseded by repair_v1)"
+        ]
+      }
+    },
+    {
+      "name": "gold/fact_telemetry",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/gold/fact_telemetry",
+      "layer": "Gold",
+      "description": "Business-oriented aggregates for SQL/ML/dashboard.",
+      "owner": "analytics-ml",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"event_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"sensor_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_time\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"temperature\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"humidity\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"latitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"longitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"is_thermal_anomaly\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ingested_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"date_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 8,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "seed:silver/telemetry (same rows)",
+        "downstream": [
+          "dashboard",
+          "kpi:KPI_10"
+        ]
+      }
+    },
+    {
+      "name": "gold/reconciled_events_idem_test",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/gold/reconciled_events_idem_test",
+      "layer": "Gold",
+      "description": "Business-oriented aggregates for SQL/ML/dashboard.",
+      "owner": "analytics-ml",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"event_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"sensor_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_time\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"temperature\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"humidity\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"latitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"longitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"is_thermal_anomaly\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ingested_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"date_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"source_layer\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_offset\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"reconciled_at_utc\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"winning_source\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 2,
+      "data_origin": "synthetic_demo",
+      "lineage": {}
+    },
+    {
+      "name": "gold/reconciled_shipments_idem_test",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/gold/reconciled_shipments_idem_test",
+      "layer": "Gold",
+      "description": "Business-oriented aggregates for SQL/ML/dashboard.",
+      "owner": "analytics-ml",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"unique_event_count\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"avg_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"min_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"max_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"excursion_event_count\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"primary_source_layer\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 2,
+      "data_origin": "synthetic_demo",
+      "lineage": {}
+    },
+    {
+      "name": "quarantine/reconciled_idem_test",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/quarantine/reconciled_idem_test",
+      "layer": "Quarantine",
+      "description": "Records rejected by quality gates with explicit reasons.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"event_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"sensor_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_time\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"temperature\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"humidity\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"latitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"longitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"is_thermal_anomaly\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ingested_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"date_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"source_layer\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"precedence_order\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_offset\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"reconciled_at_utc\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"quarantine_reason\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 2,
+      "data_origin": "synthetic_demo",
+      "lineage": {}
+    },
+    {
+      "name": "repair_v1/bronze/cdc_events",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/bronze/cdc_events",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"kafka_topic\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_partition\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_offset\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_timestamp\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ingested_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"source\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"debezium_op\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"debezium_source_table\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"debezium_ts_ms\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"debezium_lsn\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"debezium_snapshot\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_key\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"before_payload\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"after_payload\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"raw_envelope\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 2,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "kafka:colduard_cdc.public.{carriers,products,trucks,shipments} (Debezium; drivers EXCLUDED)",
+        "downstream": [
+          "repair_v1/silver_batch/*"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/bronze/iot_telemetry",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/bronze/iot_telemetry",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"kafka_key\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"raw_payload\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"topic\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"partition\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"offset\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_timestamp\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ingested_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"source\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 2,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "kafka:colduard.test.iot.repair (isolated test topic)",
+        "downstream": [
+          "repair_v1/silver_candidate/telemetry_iot",
+          "repair_v1/quarantine/telemetry_iot"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/gold/dim_carrier",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/gold/dim_carrier",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"carrier_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"carrier_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"carrier_name\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"sla_tier\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"base_city\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "repair_v1/silver_batch/carriers (REAL CDC rows)",
+        "downstream": [
+          "repair_v1/gold joins"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/gold/dim_date",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/gold/dim_date",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"date_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"full_date\",\"type\":\"date\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "derived:repair_v1 facts event_time",
+        "downstream": [
+          "repair_v1/gold joins"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/gold/dim_geo_zone",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/gold/dim_geo_zone",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"geo_zone_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "derived:repair_v1 facts geohash",
+        "downstream": [
+          "repair_v1/gold joins"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/gold/dim_product",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/gold/dim_product",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"product_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"product_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"product_name\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"category\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"min_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"max_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"unit_value_mad\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"thermal_sensitivity\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "repair_v1/silver_batch/products (REAL CDC rows)",
+        "downstream": [
+          "repair_v1/gold joins"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/gold/dim_truck",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/gold/dim_truck",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"plate_number\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"carrier_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"reefer_model\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"reefer_age_years\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "repair_v1/silver_batch/trucks + fact truck_ids",
+        "downstream": [
+          "repair_v1/gold joins"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/gold/fact_shipments",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/gold/fact_shipments",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"date_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"telemetry_count\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"avg_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"min_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"max_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"anomaly_count\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"excursion_rate\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "repair_v1/reconciled/events aggregation",
+        "downstream": [
+          "repair_v1/gold/fact_spoilage_risk",
+          "kpi:repair_v1"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/gold/fact_spoilage_risk",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/gold/fact_spoilage_risk",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"date_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"avg_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"max_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"excursion_rate\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"anomaly_count\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"high_spoilage_risk_label\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"label_origin\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "repair_v1/gold/fact_shipments + synthetic_rule_v1 label",
+        "downstream": [
+          "repair_v1/ml features",
+          "kpi:repair_v1"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/gold/fact_telemetry",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/gold/fact_telemetry",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"event_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"sensor_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_time\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"temperature\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"humidity\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"latitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"longitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"is_thermal_anomaly\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ingested_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"date_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"data_origin\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "repair_v1/reconciled/events",
+        "downstream": [
+          "repair_v1/gold/fact_shipments",
+          "kpi:repair_v1"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/quarantine/telemetry_iot",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/quarantine/telemetry_iot",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"kafka_key\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"source_topic\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_partition\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_offset\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_timestamp\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ingested_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"raw_payload\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"payload_parsed\",\"type\":\"boolean\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_time_raw\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"legacy_timestamp_raw\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"internal_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"legacy_temperature\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ambient_temperature_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"humidity_pct\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"legacy_humidity\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"latitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"longitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"payload_speed_kmh\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"legacy_speed\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"door_open\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"compressor_status\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"sensor_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"payload_geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"is_thermal_anomaly\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_time\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"temperature\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"humidity\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"speed_kmh\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"processed_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"data_origin\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"excursion_flag\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"quarantine_reason\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"quarantined_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 2,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "stream classifier rejects (17 reasons)",
+        "downstream": [
+          "review"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/reconciled/events",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/reconciled/events",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"event_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"sensor_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_time\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"temperature\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"humidity\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"latitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"longitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"is_thermal_anomaly\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ingested_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"date_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"source_layer\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_offset\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_key\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"source_topic\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_partition\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_timestamp\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"raw_payload\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ambient_temperature_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"door_open\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"compressor_status\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"speed_kmh\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"processed_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"data_origin\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"excursion_flag\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"reconciled_at_utc\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"winning_source\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "reconcile_lambda: silver/telemetry (batch) x repair_v1/silver/telemetry_iot (speed), event_id dedup + precedence",
+        "downstream": [
+          "repair_v1/gold/fact_*"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/reconciled/quarantine",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/reconciled/quarantine",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"event_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"sensor_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_time\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"temperature\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"humidity\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"latitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"longitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"is_thermal_anomaly\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ingested_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"date_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"source_layer\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"precedence_order\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_offset\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_key\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"source_topic\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_partition\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_timestamp\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"raw_payload\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ambient_temperature_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"door_open\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"compressor_status\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"speed_kmh\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"processed_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"data_origin\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"excursion_flag\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"reconciled_at_utc\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"quarantine_reason\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "reconcile_lambda rejects",
+        "downstream": [
+          "review"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/reconciled/shipments",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/reconciled/shipments",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"unique_event_count\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"avg_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"min_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"max_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"excursion_event_count\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"primary_source_layer\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "reconcile_lambda shipment aggregates",
+        "downstream": [
+          "audit/reference"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/silver/telemetry_iot",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/silver/telemetry_iot",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"kafka_key\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"source_topic\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_partition\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_offset\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_timestamp\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ingested_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"raw_payload\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ambient_temperature_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"latitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"longitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"door_open\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"compressor_status\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"sensor_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"is_thermal_anomaly\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_time\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"temperature\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"humidity\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"speed_kmh\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"processed_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"data_origin\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"excursion_flag\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "gx_promote_gate: GX-validated promotion from silver_candidate",
+        "downstream": [
+          "reconcile:speed side",
+          "kpi:repair_v1"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/silver_batch/carriers",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/silver_batch/carriers",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"carrier_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"carrier_name\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"sla_tier\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"base_city\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "repair_v1/bronze/cdc_events (latest-state CDC)",
+        "downstream": [
+          "repair_v1/gold/dim_carrier"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/silver_batch/products",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/silver_batch/products",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"product_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"product_name\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"category\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"min_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"max_temp_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"unit_value_mad\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"thermal_sensitivity\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "repair_v1/bronze/cdc_events (latest-state CDC)",
+        "downstream": [
+          "repair_v1/gold/dim_product"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/silver_batch/shipments",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/silver_batch/shipments",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"product_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"origin_city\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"destination_port\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"cargo_weight_kg\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"cargo_value_mad\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"status\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"departure_ts\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "repair_v1/bronze/cdc_events (latest-state CDC)",
+        "downstream": [
+          "audit/reference"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/silver_batch/trucks",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/silver_batch/trucks",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"plate_number\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"carrier_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"reefer_model\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"reefer_age_years\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 1,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "repair_v1/bronze/cdc_events (latest-state CDC)",
+        "downstream": [
+          "repair_v1/gold/dim_truck"
+        ]
+      }
+    },
+    {
+      "name": "repair_v1/silver_candidate/telemetry_iot",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/repair_v1/silver_candidate/telemetry_iot",
+      "layer": "Repair-v1",
+      "description": "Versioned repaired pipeline outputs (CDC->Bronze, GX-gated Silver, reconciled Gold). Isolated from canonical seed tables.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"kafka_key\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"source_topic\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_partition\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_offset\",\"type\":\"long\",\"nullable\":true,\"metadata\":{}},{\"name\":\"kafka_timestamp\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ingested_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"raw_payload\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ambient_temperature_c\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"latitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"longitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"door_open\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"compressor_status\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"sensor_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"is_thermal_anomaly\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_time\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"temperature\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"humidity\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"speed_kmh\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"processed_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"data_origin\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"excursion_flag\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 2,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "stream:repair_v1/bronze/iot_telemetry (pre-GX staging)",
+        "downstream": [
+          "gx_promote_gate -> repair_v1/silver/telemetry_iot"
+        ]
+      }
+    },
+    {
+      "name": "silver/telemetry",
+      "path": "/home/jovyan/work/coldguard_stage/lakehouse/silver/telemetry",
+      "layer": "Silver",
+      "description": "Cleaned, typed, deduplicated, quality-gated data.",
+      "owner": "lakehouse-quality",
+      "is_delta": true,
+      "delta_version": "00000000000000000000",
+      "schema_json": "{\"type\":\"struct\",\"fields\":[{\"name\":\"event_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"sensor_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"truck_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"shipment_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"event_time\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"temperature\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"humidity\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"latitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"longitude\",\"type\":\"double\",\"nullable\":true,\"metadata\":{}},{\"name\":\"geohash_p5\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"duration_minutes\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"is_thermal_anomaly\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}},{\"name\":\"ingested_at\",\"type\":\"timestamp\",\"nullable\":true,\"metadata\":{}},{\"name\":\"date_key\",\"type\":\"integer\",\"nullable\":true,\"metadata\":{}}]}",
+      "partition_columns": [],
+      "parquet_file_count": 8,
+      "data_origin": "synthetic_demo",
+      "lineage": {
+        "source": "seed:spark-jobs/batch/materialize_gold_seed.py (synthetic demo, NOT pipeline output)",
+        "downstream": [
+          "gold/* (canonical)",
+          "kpi:silver_telemetry",
+          "reconcile:batch side"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=1.0cm and 1.2cm, >=Stealth]
+    \node[cgbox] (pg) {PostgreSQL 16\\(Shipments, dimensions)};
+    \node[cgbox, right=of pg] (wal) {Logical WAL\\Replication};
+    \node[cgbox, right=of wal, fill=emsiTeal!12] (deb) {Debezium Connect\\(RUNNING, drivers exclu)};
+    \node[cgbox, below=of deb] (top) {Topics Kafka\\CDC (4 tables) + IoT};
+    \node[cgbox, left=of top, fill=emsiBlue!12] (ing) {Structured Streaming\\\& Batch Reader};
+    \node[cgbox, below=of pg, fill=red!8, draw=red!50!black] (drv) {drivers (PII)\\historique residuel};
+    \node[cgbox, right=of drv] (drvt) {coldguard\_cdc.public.drivers};
+    \draw[cgarrow] (pg) -- (wal);
+    \draw[cgarrow] (wal) -- (deb);
+    \draw[cgarrow] (deb) -- (top);
+    \draw[cgarrow] (top) -- (ing);
+    \draw[cgarrow, dashed, draw=red!60!black] (drv) -- (drvt);
+    \node[font=\scriptsize, text=red!60!black, below=0.15cm of drvt] {ne plus alimente --- donnee residuelle};
+  \end{tikzpicture}
+  \caption{Flux d'ingestion hybride CDC (PostgreSQL/Debezium/Kafka) et telemetrie IoT. La table \texttt{drivers} (PII) est exclue de la capture active ; le topic historique \texttt{coldguard\_cdc.public.drivers} subsiste comme residu documente (RGPD).}
+  \label{fig:flux_ingestion}
+\end{figure}

@@ -1,0 +1,65 @@
+\chapter{Introduction generale et contexte metier}
+
+\section{Contexte}
+
+Le transport de produits thermosensibles --- medicaments, vaccins,
+produits frais --- repose sur des camions equipés de capteurs IoT
+(temperature, humidite, geolocalisation, ouverture des portes,
+etat du compresseur). Une excursion thermique de quelques heures peut
+rendre une expedition entiere invendable, avec des couts economiques et un risque
+reglementaire pour le pharma (GDP, Good Distribution Practice).
+
+Pourtant, les donnees existent deja : le probleme n'est pas le capteur
+mais la transformation de ces flux en decision. Les outils terrain
+restent des tableaux de bord statiques ; les alertes arrivent trop tard ;
+et personne ne peut repondre a la question « quelle expedition presente
+le plus fort risque de degradation a l'arrivee ? ».
+
+\section{Perimetre du projet}
+
+Dans le cadre de la formation d'ingenieur a l'\textbf{Ecole Marocaine
+des Sciences de l'Ingenierie (EMSI)}, le projet \textbf{ColdGuard AI}
+conçoit un prototype academique de plateforme Big Data repondant a
+quatre exigences :
+
+\begin{enumerate}
+  \item absorber des flux de telemetrie a haute frequence \emph{et} des
+        donnees batch (manifestes, dimensions metier) ;
+  \item garantir la qualite par des gates explicites et
+        \textbf{Great Expectations} (bibliotheque reelle, v1.25) ;
+  \item produire des indicateurs (10 KPI) et un score de risque de
+        degradation par expedition (Spark MLlib + MLflow) ;
+  \item orchestrer l'ensemble (Airflow) et exposer les resultats
+        (dashboard metier, Grafana, catalogue de metadonnees).
+\end{enumerate}
+
+\section{Methode et prudence de soutenance}
+
+Ce rapport distingue strictement : (i) l'architecture cible, (ii) les
+validations realisees sur des chemins \emph{isoles} (topics
+\texttt{coldguard.test.*}, chemins \texttt{lakehouse/\_tmp/},
+checkpoints dedies), et (iii) l'etat reellement verifie. Aucune
+validation isolee ne vaut preuve de fonctionnement en production ;
+aucune garantie \emph{exactly-once} n'est revendiquee au-dela des
+mecanismes d'idempotence effectivement testes ; et toutes les donnees
+sont \textbf{synthetiques} (simulateur + jeu \texttt{synthetic\_v2}).
+
+\section{Organisation du rapport}
+
+Le chapitre~\ref{chap:problematique} formalise la problematique et le
+cahier des charges ; le chapitre~\ref{chap:lambda} justifie
+l'architecture Lambda ; les chapitres~\ref{chap:archi} a
+\ref{chap:qualite} detaille l'architecture, l'ingestion, le lakehouse,
+le streaming resilient et la qualite ; les chapitres~\ref{chap:kpi} a
+\ref{chap:rgpd} couvrent les KPI, le ML, l'orchestration, la
+restauration, le catalogue et la conformite RGPD ; le
+chapitre~\ref{chap:conclusion} presente les resultats verifies, les
+limites et les perspectives.
+
+\section{Traçabilite}
+
+Chaque affirmation technique renvoie a un artefact du depot :
+scripts sous \texttt{spark-jobs/}, rapports sous \texttt{audits/},
+documentation sous \texttt{docs/}, manifestes SHA-256 sous
+\texttt{backups/}. Les chiffres cites proviennent des executions
+reelles du 22--23 decembre 2026.

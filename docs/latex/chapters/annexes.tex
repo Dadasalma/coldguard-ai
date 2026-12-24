@@ -1,0 +1,55 @@
+\chapter{Annexes techniques et tracabilite}
+
+\section{Informations académiques}
+
+\begin{itemize}
+  \item Institution : Ecole Marocaine des Sciences de l'Ingenierie
+        (EMSI), Casablanca
+  \item Filiere : Informatique et Reseaux --- IA \& Data Science
+  \item Annee universitaire : 2026--2027
+  \item Membres du groupe : Salma AIT DADA, Hamza MOUSSAID,
+        Ayoub KHERRAF
+  \item Encadrant pedagogique : Mme Lamia KARIM
+  \item Embleme officiel EMSI : \texttt{[PLACEHOLDER: LOGO\_EMSI\_OFFICIEL]}
+        (non fourni --- a inserer)
+  \item Date de soutenance : \texttt{[PLACEHOLDER: DATE\_SOUTENANCE]}
+\end{itemize}
+
+\section{Commandes de reproduction}
+
+Toutes les commandes ci-dessous ont ete executees pendant le projet.
+Le depot canonique est \texttt{coldguard-ai} ; le stage Spark est
+monte dans \texttt{spark-jupyter} sous \texttt{/home/jovyan/work}.
+
+\begin{itemize}
+  \item Soumission d'un job Spark :
+        \texttt{docker exec spark-jupyter bash spark-jobs/bin/spark-submit-coldguard.sh --master local[2] <script>}
+  \item Gate qualite batch : \texttt{spark-jobs/ops/silver\_quality\_gate.py}
+        avec \texttt{--input-path lakehouse/silver/telemetry
+        --report-path audits/silver\_quality\_report.json}
+  \item Gate Great Expectations : \texttt{spark-jobs/quality/gx\_silver\_gate.py}
+        (rapport \texttt{audits/gx\_silver\_report.json})
+  \item KPI Gold : \texttt{spark-jobs/analytics/run\_gold\_kpis.py}
+        (rapport \texttt{audits/kpi\_report\_latest.json})
+  \item Catalogue : \texttt{spark-jobs/ops/generate\_catalog.py}
+        (sorties \texttt{catalog/data\_catalog.json} et
+        \texttt{DATA\_CATALOG.md})
+  \item Tests : \texttt{pytest tests/ -q} --- 22 passes, 1 skipped
+        (\texttt{kafka\_live} garde).
+  \item Demo streaming isolee : \texttt{scripts/demo/run\_demo.sh}
+        (topic \texttt{coldguard.test.iot.demo}, chemins
+        \texttt{\_tmp/demo\_stream}).
+\end{itemize}
+
+\section{Artefacts de preuve}
+
+\begin{itemize}
+  \item \texttt{audits/kpi\_report\_latest.json} : 10/10 KPI.
+  \item \texttt{audits/gx\_silver\_report.json} : 13/13 expectations GX.
+  \item \texttt{audits/silver\_quality\_report.json} : gate batch.
+  \item \texttt{docs/STREAMING\_PIPELINE.md} : preuves du correctif P0.
+  \item \texttt{docs/SECURITY\_RGPD.md} : audit RGPD.
+  \item \texttt{docs/DEMO\_RUNBOOK.md} : script de demo pas a pas.
+  \item Manifestes SHA-256 sous \texttt{backups/} : 124/124 fichiers
+        proteges verifies inchanges.
+\end{itemize}

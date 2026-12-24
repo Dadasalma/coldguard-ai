@@ -1,0 +1,54 @@
+\chapter{Resultats, limites et conclusion}\label{chap:conclusion}
+
+\section{Ce qui a ete livre et verifie}
+
+\begin{itemize}
+  \item \textbf{Pipeline complet} : PostgreSQL $\rightarrow$ Debezium $\rightarrow$ Kafka $\rightarrow$
+        Bronze/Silver/Gold Delta, avec quarantine.
+  \item \textbf{Streaming resilient} : correctif P0 prouve sur topics
+        isoles (kill-mid-commit, replay, idempotence).
+  \item \textbf{Qualite double couche} : moteur custom (17 raisons) +
+        Great Expectations reel (13/13 expectations).
+  \item \textbf{Analytique} : 10 KPI calcules en Spark SQL, rapport
+        JSON reproductible.
+  \item \textbf{ML} : RandomForest et GBT compares sur MLflow, metriques
+        documentees (rappel high-risk 0,41--0,46).
+  \item \textbf{Orchestration} : DAG Airflow en pause, broker controle,
+        demo DAG isole.
+  \item \textbf{Restitution} : dashboard metier, Grafana provisionne,
+        catalogue genere (12 datasets, lineage table-level).
+  \item \textbf{RGPD} : exclusion CDC des drivers, audit documente.
+\end{itemize}
+
+\section{Limites majeures}
+
+\begin{itemize}
+  \item \textbf{Donnees synthetiques} uniquement ; aucune validation sur
+        donnees reelles.
+  \item \textbf{DAG jamais execute} end-to-end ; les jobs sont testes
+        individuellement mais pas la chaine complete.
+  \item \textbf{Modeles ML perfectibles} : rappel high-risk insuffisant
+        pour la production (mais acceptable pour la demo academique).
+  \item \textbf{Catalogue statique} : pas de serveur de metadonnees
+        live.
+  \item \textbf{RGPD incomplet} : historique drivers dans Kafka, pas de
+        retention/effacement.
+  \item \textbf{Scale} : tout est mono-conteneur ; pas de charge testee
+        au-dela de la demo.
+\end{itemize}
+
+\section{Conclusion}
+
+ColdGuard AI demontre, \emph{sur un perimetre academique isole}, qu'une
+architecture Lambda complete --- ingestion CDC + streaming a rejeu
+idempotent + lakehouse medaillon + qualite double couche + analytique
+SQL + ML suivi + orchestration controlee + restitution --- est
+realisee et verifiee composant par composant.
+Le correctif P0 du streaming est la contribution technique la plus
+significative : il transforme un bug de perte de donnees en mecanisme
+d'idempotence de rejeu, valide sur des scenarios de panne isoles ---
+sans qu'aucune execution de bout en bout ni validation production ne
+soit revendiquee. Les limites (donnees synthetiques, rappel ML
+insuffisant, RGPD residuel, DAG jamais execute en production) sont
+documentees honnetement et constituent des pistes claires avant tout
+passage en production.

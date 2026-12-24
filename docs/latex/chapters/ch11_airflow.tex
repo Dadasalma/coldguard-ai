@@ -1,0 +1,65 @@
+\chapter{Orchestration Airflow et MLOps MLflow}\label{chap:airflow}
+
+\section{Airflow : DAG et broker}
+
+Apache Airflow 2.10 \cite{airflow_docs} orchestre le pipeline :
+
+Le DAG \texttt{coldguard\_lambda\_pipeline} est defini dans
+\texttt{airflow/dags/} avec la chaine
+\texttt{validate\_inputs \textgreater\textgreater silver\_quality
+\textgreater\textgreater gold\_build \textgreater\textgreater gold\_kpis
+\textgreater\textgreater ml\_train\_evaluate \textgreater\textgreater mlflow\_log}.
+Il reste \textbf{en pause} (\texttt{is\_paused=True}) : aucun run
+end-to-end n'a ete execute, par decision de securite. Un second DAG,
+\texttt{coldguard\_demo\_pipeline}, expose uniquement des taches
+report-only pour la demo.
+
+\section{Broker de soumission Spark}
+
+\texttt{airflow/bridge/spark\_submit\_broker.py} est un service HTTP
+controle qui soumet les jobs Spark. Il applique :
+
+\begin{itemize}
+  \item \textbf{allowlist stricte} des scripts autorises ;
+  \item \textbf{verrou single-flight} (un seul job a la fois) ;
+  \item \textbf{audit log} de chaque soumission ;
+  \item \textbf{timeouts} par job ;
+  \item protection des ecritures Gold via \texttt{--allow-production-write}
+        jamais passe par le broker.
+\end{itemize}
+
+Les taches du DAG appellent le broker via \texttt{airflow.dag} ; chaque
+job est teste individuellement en isolation avant toute execution de
+DAG.
+
+\section{MLflow : suivi des experiences}
+
+MLflow 2.14.1 \cite{mlflow_docs} tourne dans \texttt{cg-mlflow}. Deux experiences
+verifiees via l'API REST :
+
+\begin{itemize}
+  \item \texttt{ColdGuard-Spoilage-Risk} (id=1) : les deux modeles
+        preserves (RandomForest, GBT) avec metriques et artefacts ;
+  \item experience d'evaluation (id=2) : runs \texttt{--verify-only}
+        en lecture seule.
+\end{itemize}
+
+Le package Python \texttt{mlflow} est absent du conteneur
+\texttt{spark-jupyter} : toute interaction passe par l'API REST/CLI du
+conteneur \texttt{cg-mlflow}. Aucune experience ni run existant n'a ete
+modifie ; aucun retrain n'a ete lance en phase de finalisation.
+
+\section{Mecanismes de securite}
+
+\begin{itemize}
+  \item Le broker refuse les scripts hors allowlist et les arguments
+        non autorises.
+  \item \texttt{gold\_build} est invoque en \texttt{--dry-run} :
+        verification uniquement, 0 ecriture.
+  \item \texttt{ml\_train\_evaluate} reste en \texttt{--verify-only}.
+  \item Le DAG de production ne peut etre declenche que manuellement
+        depuis l'UI Airflow, apres desactivation de la pause --- action
+        non effectuee.
+\end{itemize}
+
+\input{figures/fig_07_airflow.tex}

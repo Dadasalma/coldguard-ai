@@ -1,0 +1,57 @@
+\chapter{Modelisation analytique : les 10 KPI}\label{chap:kpi}
+
+\section{Principe}
+
+Deux moteurs coexistent : \texttt{spark-jobs/sql/gold\_analytics.sql}
+(KPI\_1--KPI\_5 historiques) et \texttt{run\_gold\_kpis.py}
+(KPI\_1--KPI\_10 complet, lecture seule sur Gold + Silver, rapport JSON
+\texttt{audits/kpi\_report\_latest.json}, genere le 2026-12-23). Derniere
+execution verifiee : \textbf{10/10 KPI calcules sans erreur} sur
+12 expeditions, 72 evenements telemetry, 5 camions, 3 zones geo.
+
+\textbf{Distinction importante :} les colonnes « resultat » ci-dessous
+melangent deux natures de mesures --- les \emph{taux d'excursion}
+(KPI\_2, KPI\_5, KPI\_6, KPI\_7, KPI\_8, KPI\_10) sont des grandeurs
+\textbf{mesurees} derivees des capteurs (part du temps hors limites),
+tandis que \texttt{high\_spoilage\_risk\_label} (KPI\_3, KPI\_4, KPI\_6,
+KPI\_7, KPI\_9) est un \textbf{label de risque predit} par le modele ML
+--- une probabilite categorisee, pas une mesure de deterioration
+reelle. Aucun KPI ne mesure directement la perte produit.
+
+\begin{landscape}
+{\footnotesize
+\begin{longtable}{p{0.6cm}p{2.3cm}p{3.5cm}p{1.4cm}p{2.1cm}p{2.9cm}p{3.9cm}}
+\caption{Definition, formule, source, unite, resultat verifie et interpretation metier des 10 KPI}
+\label{tab:kpi_defs}\\
+\toprule
+ID & KPI & Formule / requete (resume) & Source & Unite & Resultat verifie (2026-12-23) & Interpretation metier \\
+\midrule
+\endfirsthead
+\toprule
+ID & KPI & Formule / requete (resume) & Source & Unite & Resultat verifie & Interpretation metier \\
+\midrule
+\endhead
+KPI\_1 & Volume journalier et duree moyenne & \texttt{COUNT(DISTINCT shipment\_id)}, \texttt{AVG(duration\_minutes)} \texttt{GROUP BY date\_key} & \texttt{fact\_shipments} & expeditions, min & 12 expeditions le 20261221 ; duree moy. 172,1 min & Charge d'expedition et temps de transit moyen --- baseline operationnelle \\
+KPI\_2 & Performance excursion par camion & \texttt{AVG(excursion\_rate)}, \texttt{COUNT}, \texttt{AVG(temp)} \texttt{GROUP BY truck\_id} & \texttt{fact\_shipments} & taux [0--1], $^\circ$C & Pire : TRUCK-MA-042 (0,556 ; 12,1 $^\circ$C) ; meilleur : TRUCK-MA-010 (0,0) & Classement fleet par exposition thermique --- priorise la maintenance et la formation conducteurs \\
+KPI\_3 & Expéditions a haut risque par zone geo & \texttt{COUNT(*)} \texttt{WHERE high\_spoilage\_risk\_label=1 GROUP BY geohash\_p5} & \texttt{fact\_spoilage\_risk} & expeditions & evfwg : 3 ; evfwe : 2 (5 au total) & Concentration geographique du risque predit --- cible les corridors a surveiller \\
+KPI\_4 & Distribution des labels de risque & \texttt{COUNT(*) GROUP BY high\_spoilage\_risk\_label} & \texttt{fact\_spoilage\_risk} & expeditions & label 0 : 7 ; label 1 : 5 & Equilibre des classes --- detecte un biais de prediction ou un vrai taux de risque eleve \\
+KPI\_5 & Taux d'excursion humidite par expedition & Jointure \texttt{fact\_shipments} $\bowtie$ agregat Silver : humidite moyenne, part des evenements $>85\%$ ou $<20\%$ & Silver \texttt{telemetry} + Gold & \,\% humidite, taux & 12 expeditions retournees ; humidite moy. $\sim$81,7 \%, taux excursion $\approx$0 & Mesure reelle (capteurs) du respect de la plage hygrometrique --- complement des labels predits \\
+KPI\_6 & Taux de risque spoilage flotte & \texttt{COUNT} total, \texttt{SUM(label=1)}, \texttt{AVG(excursion\_rate)} sur \texttt{fact\_spoilage\_risk} & \texttt{fact\_spoilage\_risk} & taux [0--1] & \textbf{41,7 \%} de haut risque (5/12) ; excursion moy. 0,278 & Indicateur de sante global : combine risque predit (label) et exposition mesuree (excursion) \\
+KPI\_7 & Pires camions (score composite) & Par camion : \texttt{AVG(excursion\_rate)}, \texttt{AVG(anomaly\_rate)}, \texttt{COUNT(label=1)} ; tri par excursion & \texttt{fact\_shipments} + \texttt{fact\_spoilage\_risk} & taux, count & TRUCK-MA-042 : excursion 0,556, anomalie 0,556, 3 haut risque & Vue composite mesure+prediction pour maintenance preventive et audits cibles \\
+KPI\_8 & Exposition temperature par expedition & \texttt{COUNT(excursion\_rate}$>$0), \texttt{AVG/MAX(temp)} sur \texttt{fact\_shipments} & \texttt{fact\_shipments} & taux, $^\circ$C & 8/12 expeditions exposees (66,7 \%) ; pire max 14,6 $^\circ$C ; moy. max 8,2 $^\circ$C & Ampleur reelle (mesuree) des depassements thermiques --- Severite, pas probabilite \\
+KPI\_9 & Tendance journaliere du risque & Par \texttt{date\_key} : expeditions, \texttt{SUM(label=1)}, \texttt{AVG(label)} & \texttt{fact\_spoilage\_risk} & expeditions, taux & 20261221 : 12 expeditions, 5 haut risque, risk\_rate 0,417 & Serie temporelle du risque predit --- un seul jour de donnees, tendance non concluante \\
+KPI\_10 & Volume, anomalies et fraicheur telemetry & Par \texttt{date\_key} sur \texttt{fact\_telemetry} : \texttt{COUNT(*)}, \texttt{AVG(is\_thermal\_anomaly)}, \texttt{AVG(temp)}, \texttt{MAX(event\_time)} & \texttt{fact\_telemetry} & evenements, taux, $^\circ$C & 72 evenements ; anomalie 27,8 \% ; temp moy. 6,7 $^\circ$C ; dernier event 14:45 & Sante du flux capteurs : volume, taux d'anomalie thermique et fraicheur des donnees \\
+\bottomrule
+\end{longtable}
+}
+\end{landscape}
+
+\section{Reproductibilite et perimetre}
+
+Le rapport est un JSON deterministe relu a chaque execution ; les
+valeurs citees proviennent de \texttt{kpi\_report\_latest.json}
+(2026-12-23T03:50 UTC). KPI\_6--KPI\_10 sont des extensions projet
+au-dela des 5 KPI du cahier des charges initial --- documentees comme
+telles dans le code source. L'unique jour de donnees (20261221) rend
+les tendances (KPI\_9) non concluantes : elles sont reportees a titre
+illustratif, pas comme insight metier.

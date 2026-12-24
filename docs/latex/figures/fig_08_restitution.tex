@@ -1,0 +1,15 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=0.9cm and 1.1cm, >=Stealth]
+    \node[cgbox] (gold) {Tables Gold\\(10 KPI)};
+    \node[cgbox, right=of gold] (aud) {Rapports JSON\\(GX \& KPI)};
+    \node[cgbox, right=of aud, fill=emsiBlue!12] (cat) {Catalogue\\Metadonnees};
+    \node[cgbox, right=of cat, fill=emsiTeal!12] (graf) {Grafana\\Dashboard};
+    \draw[cgarrow] (gold) -- (aud);
+    \draw[cgarrow] (gold) -- (cat);
+    \draw[cgarrow] (aud) -- (graf);
+    \draw[cgarrow] (cat) -- (graf);
+  \end{tikzpicture}
+  \caption{Restitution decisionnelle : indicateurs KPI, rapports d'audit, catalogue et Grafana.}
+  \label{fig:restitution}
+\end{figure}

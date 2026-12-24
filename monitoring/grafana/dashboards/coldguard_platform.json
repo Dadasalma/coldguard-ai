@@ -1,0 +1,421 @@
+{
+  "title": "ColdGuard AI \u00e2\u20ac\u201d Platform Monitoring",
+  "uid": "coldguard-platform",
+  "tags": [
+    "coldguard",
+    "demo"
+  ],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 2,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Spark Applications (Spark UI :4040)",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "spark-ui-json"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "/api/v1/applications",
+          "root_selector": "[].id",
+          "columns": [
+            {
+              "selector": "id",
+              "text": "App",
+              "type": "string"
+            },
+            {
+              "selector": "name",
+              "text": "Name",
+              "type": "string"
+            },
+            {
+              "selector": "attempts",
+              "text": "Attempts",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Active Spark Jobs",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "spark-ui-json"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "/api/v1/applications",
+          "root_selector": "[0]",
+          "columns": [
+            {
+              "selector": "activeJobs",
+              "text": "active",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Active Spark Stages",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "spark-ui-json"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "/api/v1/applications",
+          "root_selector": "[0]",
+          "columns": [
+            {
+              "selector": "activeStages",
+              "text": "active",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "MLflow Experiments (cg-mlflow:5000)",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "mlflow-json"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "/api/2.0/mlflow/experiments/search",
+          "method": "POST",
+          "body_type": "raw",
+          "body": "{}",
+          "root_selector": "experiments",
+          "columns": [
+            {
+              "selector": "experiment_id",
+              "text": "ID",
+              "type": "string"
+            },
+            {
+              "selector": "name",
+              "text": "Experiment",
+              "type": "string"
+            },
+            {
+              "selector": "lifecycle_stage",
+              "text": "Stage",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Airflow DAGs (requires airflow-ui profile)",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "airflow-json"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "/api/v2/dags",
+          "root_selector": "dags",
+          "columns": [
+            {
+              "selector": "dag_id",
+              "text": "DAG",
+              "type": "string"
+            },
+            {
+              "selector": "is_paused",
+              "text": "Paused",
+              "type": "boolean"
+            },
+            {
+              "selector": "last_parsed_time",
+              "text": "Last parsed",
+              "type": "timestamp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "Gold KPI Report (static JSON snapshot)",
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 16
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "kpi-report-json"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "/kpi_report_latest.json",
+          "root_selector": "kpis",
+          "columns": [
+            {
+              "selector": "name",
+              "text": "KPI",
+              "type": "string"
+            },
+            {
+              "selector": "row_count",
+              "text": "Rows",
+              "type": "number"
+            },
+            {
+              "selector": "status",
+              "text": "Status",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Lakehouse Tables \u00e2\u20ac\u201d rows & Delta version (repair_v1 + canonical)",
+      "gridPos": {
+        "h": 10,
+        "w": 14,
+        "x": 0,
+        "y": 26
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "kpi-report-json"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "/pipeline_metrics_latest.json",
+          "root_selector": "tables",
+          "columns": [
+            {
+              "selector": "name",
+              "text": "Table",
+              "type": "string"
+            },
+            {
+              "selector": "layer",
+              "text": "Layer",
+              "type": "string"
+            },
+            {
+              "selector": "row_count",
+              "text": "Rows",
+              "type": "number"
+            },
+            {
+              "selector": "delta_version",
+              "text": "Version",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Spark Bridge Jobs (recent 15)",
+      "gridPos": {
+        "h": 10,
+        "w": 10,
+        "x": 14,
+        "y": 26
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "kpi-report-json"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "/pipeline_metrics_latest.json",
+          "root_selector": "spark_bridge.recent_jobs",
+          "columns": [
+            {
+              "selector": "job_id",
+              "text": "Job",
+              "type": "string"
+            },
+            {
+              "selector": "status",
+              "text": "Status",
+              "type": "string"
+            },
+            {
+              "selector": "requested_at",
+              "text": "Requested",
+              "type": "timestamp"
+            },
+            {
+              "selector": "duration_s",
+              "text": "Duration s",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "title": "Pipeline tables tracked",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 36
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "kpi-report-json"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "/pipeline_metrics_latest.json",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "table_count",
+              "text": "tables",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "stat",
+      "title": "Bridge jobs tracked",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 36
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "kpi-report-json"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "/pipeline_metrics_latest.json",
+          "root_selector": "spark_bridge",
+          "columns": [
+            {
+              "selector": "job_count",
+              "text": "jobs",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

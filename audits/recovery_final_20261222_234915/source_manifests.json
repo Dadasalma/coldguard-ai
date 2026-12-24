@@ -1,0 +1,374 @@
+﻿{
+    "rf":  {
+               "files":  36,
+               "bytes":  96740,
+               "entries":  [
+                               {
+                                   "relative_path":  "metadata/._SUCCESS.crc",
+                                   "size_bytes":  8,
+                                   "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                               },
+                               {
+                                   "relative_path":  "metadata/.part-00000-0eb7b2fd-7adf-4759-9951-9717d57057a6-c000.txt.crc",
+                                   "size_bytes":  12,
+                                   "sha256":  "d8ff1c9cd90ecf0997049f738ea46d50a2a8de286fbaa502508b1e5d16dc4291"
+                               },
+                               {
+                                   "relative_path":  "metadata/_SUCCESS",
+                                   "size_bytes":  0,
+                                   "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                               },
+                               {
+                                   "relative_path":  "metadata/part-00000-0eb7b2fd-7adf-4759-9951-9717d57057a6-c000.txt",
+                                   "size_bytes":  299,
+                                   "sha256":  "8ed80f99fb8eece0b0e03e48dc4447434e315c36f4e6386243af587b791f8726"
+                               },
+                               {
+                                   "relative_path":  "stages/0_StringIndexer_2b0154dc659d/data/._SUCCESS.crc",
+                                   "size_bytes":  8,
+                                   "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                               },
+                               {
+                                   "relative_path":  "stages/0_StringIndexer_2b0154dc659d/data/.part-00000-c3aca4c5-dbbf-41aa-9687-b9d75aea5f11-c000.snappy.parquet.crc",
+                                   "size_bytes":  16,
+                                   "sha256":  "1836c26ef66fc5f052347b99fe480d5a04eb4d95c6d5901421771a907ef7b380"
+                               },
+                               {
+                                   "relative_path":  "stages/0_StringIndexer_2b0154dc659d/data/_SUCCESS",
+                                   "size_bytes":  0,
+                                   "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                               },
+                               {
+                                   "relative_path":  "stages/0_StringIndexer_2b0154dc659d/data/part-00000-c3aca4c5-dbbf-41aa-9687-b9d75aea5f11-c000.snappy.parquet",
+                                   "size_bytes":  759,
+                                   "sha256":  "28cf9dea20a4f93a045f50d12faa2c76f178fee71433d32292965d2431d0176b"
+                               },
+                               {
+                                   "relative_path":  "stages/0_StringIndexer_2b0154dc659d/metadata/._SUCCESS.crc",
+                                   "size_bytes":  8,
+                                   "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                               },
+                               {
+                                   "relative_path":  "stages/0_StringIndexer_2b0154dc659d/metadata/.part-00000-ae8a943d-694c-4908-b305-db4d6afe257a-c000.txt.crc",
+                                   "size_bytes":  12,
+                                   "sha256":  "b23df0a5353efd69b102574aeec549884c95f55986fa74eba062d385e7c5f6c5"
+                               },
+                               {
+                                   "relative_path":  "stages/0_StringIndexer_2b0154dc659d/metadata/_SUCCESS",
+                                   "size_bytes":  0,
+                                   "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                               },
+                               {
+                                   "relative_path":  "stages/0_StringIndexer_2b0154dc659d/metadata/part-00000-ae8a943d-694c-4908-b305-db4d6afe257a-c000.txt",
+                                   "size_bytes":  358,
+                                   "sha256":  "913ba7b442f86fc6e34822a384b3051d2b0d9c15aceb2aa9aab1283be6bfa7d7"
+                               },
+                               {
+                                   "relative_path":  "stages/1_Imputer_5e478a985ef2/data/._SUCCESS.crc",
+                                   "size_bytes":  8,
+                                   "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                               },
+                               {
+                                   "relative_path":  "stages/1_Imputer_5e478a985ef2/data/.part-00000-0bf2c8ae-3297-4128-a55b-75d3978b4410-c000.snappy.parquet.crc",
+                                   "size_bytes":  28,
+                                   "sha256":  "d551c7f7780bbfb9044f396b2a2be62fbdeae9dbc603bf2265993031e7c28052"
+                               },
+                               {
+                                   "relative_path":  "stages/1_Imputer_5e478a985ef2/data/_SUCCESS",
+                                   "size_bytes":  0,
+                                   "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                               },
+                               {
+                                   "relative_path":  "stages/1_Imputer_5e478a985ef2/data/part-00000-0bf2c8ae-3297-4128-a55b-75d3978b4410-c000.snappy.parquet",
+                                   "size_bytes":  2217,
+                                   "sha256":  "47ae868fc6897fd649990dce9fc545ff54cbc1b7cdd69575e9cf23a3b256846b"
+                               },
+                               {
+                                   "relative_path":  "stages/1_Imputer_5e478a985ef2/metadata/._SUCCESS.crc",
+                                   "size_bytes":  8,
+                                   "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                               },
+                               {
+                                   "relative_path":  "stages/1_Imputer_5e478a985ef2/metadata/.part-00000-91b8a791-ac59-4a22-900c-c35676325443-c000.txt.crc",
+                                   "size_bytes":  16,
+                                   "sha256":  "d687d3bbc0fb3eb3d94304c8ddeb9e531ca315fe1bcd781a1118e4469097cd8f"
+                               },
+                               {
+                                   "relative_path":  "stages/1_Imputer_5e478a985ef2/metadata/_SUCCESS",
+                                   "size_bytes":  0,
+                                   "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                               },
+                               {
+                                   "relative_path":  "stages/1_Imputer_5e478a985ef2/metadata/part-00000-91b8a791-ac59-4a22-900c-c35676325443-c000.txt",
+                                   "size_bytes":  559,
+                                   "sha256":  "42f28cd6320c23f46e74d411f3d321eaf2d7d28d7dceac7064bf689a9e1e5439"
+                               },
+                               {
+                                   "relative_path":  "stages/2_VectorAssembler_a9cf039869f7/metadata/._SUCCESS.crc",
+                                   "size_bytes":  8,
+                                   "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                               },
+                               {
+                                   "relative_path":  "stages/2_VectorAssembler_a9cf039869f7/metadata/.part-00000-4dc5c9d1-fd08-4ef2-ab2f-57b6d34e25b1-c000.txt.crc",
+                                   "size_bytes":  12,
+                                   "sha256":  "804c17f59c96d6a6c1a94088a0679a2e8989bf48515415f4edb6034ef6425d7b"
+                               },
+                               {
+                                   "relative_path":  "stages/2_VectorAssembler_a9cf039869f7/metadata/_SUCCESS",
+                                   "size_bytes":  0,
+                                   "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                               },
+                               {
+                                   "relative_path":  "stages/2_VectorAssembler_a9cf039869f7/metadata/part-00000-4dc5c9d1-fd08-4ef2-ab2f-57b6d34e25b1-c000.txt",
+                                   "size_bytes":  436,
+                                   "sha256":  "82bc8951b5862a432833c38f1ae807ba3904e227996cd50d5ffd059bdb0c4808"
+                               },
+                               {
+                                   "relative_path":  "stages/3_RandomForestClassifier_0beea14b6010/data/._SUCCESS.crc",
+                                   "size_bytes":  8,
+                                   "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                               },
+                               {
+                                   "relative_path":  "stages/3_RandomForestClassifier_0beea14b6010/data/.part-00000-d7d60eb2-5900-4849-aab3-dc5fc1d03206-c000.snappy.parquet.crc",
+                                   "size_bytes":  636,
+                                   "sha256":  "65cb7714d9c65ff9285f8c627b7f2352d9f0baa4228c9bb8ce7c3e27230483d8"
+                               },
+                               {
+                                   "relative_path":  "stages/3_RandomForestClassifier_0beea14b6010/data/_SUCCESS",
+                                   "size_bytes":  0,
+                                   "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                               },
+                               {
+                                   "relative_path":  "stages/3_RandomForestClassifier_0beea14b6010/data/part-00000-d7d60eb2-5900-4849-aab3-dc5fc1d03206-c000.snappy.parquet",
+                                   "size_bytes":  80066,
+                                   "sha256":  "286b8c21c14275b01c7f0a7c9ca3bcd1249918571f5f30965ae7b47742f67ded"
+                               },
+                               {
+                                   "relative_path":  "stages/3_RandomForestClassifier_0beea14b6010/metadata/._SUCCESS.crc",
+                                   "size_bytes":  8,
+                                   "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                               },
+                               {
+                                   "relative_path":  "stages/3_RandomForestClassifier_0beea14b6010/metadata/.part-00000-c33a4434-3e77-46a8-b86f-1f46df198ac8-c000.txt.crc",
+                                   "size_bytes":  16,
+                                   "sha256":  "fd59c1fd77cfb7b5415d38b14445fa5017ff35f23c40c197e7ad0be58a194842"
+                               },
+                               {
+                                   "relative_path":  "stages/3_RandomForestClassifier_0beea14b6010/metadata/_SUCCESS",
+                                   "size_bytes":  0,
+                                   "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                               },
+                               {
+                                   "relative_path":  "stages/3_RandomForestClassifier_0beea14b6010/metadata/part-00000-c33a4434-3e77-46a8-b86f-1f46df198ac8-c000.txt",
+                                   "size_bytes":  802,
+                                   "sha256":  "1de7603df5ab5dd614fd2ed7bd13ef3ca2a0b35d7158d39f7aebf19e5f79c023"
+                               },
+                               {
+                                   "relative_path":  "stages/3_RandomForestClassifier_0beea14b6010/treesMetadata/._SUCCESS.crc",
+                                   "size_bytes":  8,
+                                   "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                               },
+                               {
+                                   "relative_path":  "stages/3_RandomForestClassifier_0beea14b6010/treesMetadata/.part-00000-feade0f5-0c1c-4a1b-ae68-687c7a85872f-c000.snappy.parquet.crc",
+                                   "size_bytes":  92,
+                                   "sha256":  "1121ff85c16529e7795580d23a73902db4e4c6e71d87a04a0689dfcc080a3f1b"
+                               },
+                               {
+                                   "relative_path":  "stages/3_RandomForestClassifier_0beea14b6010/treesMetadata/_SUCCESS",
+                                   "size_bytes":  0,
+                                   "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                               },
+                               {
+                                   "relative_path":  "stages/3_RandomForestClassifier_0beea14b6010/treesMetadata/part-00000-feade0f5-0c1c-4a1b-ae68-687c7a85872f-c000.snappy.parquet",
+                                   "size_bytes":  10332,
+                                   "sha256":  "c7f74bd8fc9736329cee0edbed21ce1c148651e5ded1d6ff56eb9f1c806624ce"
+                               }
+                           ]
+           },
+    "gbt":  {
+                "files":  36,
+                "bytes":  72457,
+                "entries":  [
+                                {
+                                    "relative_path":  "metadata/._SUCCESS.crc",
+                                    "size_bytes":  8,
+                                    "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                                },
+                                {
+                                    "relative_path":  "metadata/.part-00000-74ad04a2-5308-4298-bf6c-ca68e846bfe8-c000.txt.crc",
+                                    "size_bytes":  12,
+                                    "sha256":  "05e7c4dde180aafa8f8863886f26b8bf039bbe9a1aafc581d8ff0d2293c270c6"
+                                },
+                                {
+                                    "relative_path":  "metadata/_SUCCESS",
+                                    "size_bytes":  0,
+                                    "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                },
+                                {
+                                    "relative_path":  "metadata/part-00000-74ad04a2-5308-4298-bf6c-ca68e846bfe8-c000.txt",
+                                    "size_bytes":  290,
+                                    "sha256":  "a72da98ef8ac2de300f53e4ec2de1dd77cb4155e1cde4d9caf9485a2531c4405"
+                                },
+                                {
+                                    "relative_path":  "stages/0_StringIndexer_2b0154dc659d/data/._SUCCESS.crc",
+                                    "size_bytes":  8,
+                                    "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                                },
+                                {
+                                    "relative_path":  "stages/0_StringIndexer_2b0154dc659d/data/.part-00000-f5d27bdc-1f17-4fa0-8b17-c7eff5aaeed0-c000.snappy.parquet.crc",
+                                    "size_bytes":  16,
+                                    "sha256":  "1836c26ef66fc5f052347b99fe480d5a04eb4d95c6d5901421771a907ef7b380"
+                                },
+                                {
+                                    "relative_path":  "stages/0_StringIndexer_2b0154dc659d/data/_SUCCESS",
+                                    "size_bytes":  0,
+                                    "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                },
+                                {
+                                    "relative_path":  "stages/0_StringIndexer_2b0154dc659d/data/part-00000-f5d27bdc-1f17-4fa0-8b17-c7eff5aaeed0-c000.snappy.parquet",
+                                    "size_bytes":  759,
+                                    "sha256":  "28cf9dea20a4f93a045f50d12faa2c76f178fee71433d32292965d2431d0176b"
+                                },
+                                {
+                                    "relative_path":  "stages/0_StringIndexer_2b0154dc659d/metadata/._SUCCESS.crc",
+                                    "size_bytes":  8,
+                                    "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                                },
+                                {
+                                    "relative_path":  "stages/0_StringIndexer_2b0154dc659d/metadata/.part-00000-1e6096f5-4b4c-41b6-aafb-6093e4138460-c000.txt.crc",
+                                    "size_bytes":  12,
+                                    "sha256":  "a38001b0508bbf5d99808f9ea801509ae169b4b03da09aeba2c1e522d4a1abfb"
+                                },
+                                {
+                                    "relative_path":  "stages/0_StringIndexer_2b0154dc659d/metadata/_SUCCESS",
+                                    "size_bytes":  0,
+                                    "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                },
+                                {
+                                    "relative_path":  "stages/0_StringIndexer_2b0154dc659d/metadata/part-00000-1e6096f5-4b4c-41b6-aafb-6093e4138460-c000.txt",
+                                    "size_bytes":  358,
+                                    "sha256":  "29c1891802ab9c067fb9cf604cfa696a0622c226975e35b3cd39902ee2275a80"
+                                },
+                                {
+                                    "relative_path":  "stages/1_Imputer_5e478a985ef2/data/._SUCCESS.crc",
+                                    "size_bytes":  8,
+                                    "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                                },
+                                {
+                                    "relative_path":  "stages/1_Imputer_5e478a985ef2/data/.part-00000-6254c977-2e2f-40bc-b9a2-bf2bd631694d-c000.snappy.parquet.crc",
+                                    "size_bytes":  28,
+                                    "sha256":  "d551c7f7780bbfb9044f396b2a2be62fbdeae9dbc603bf2265993031e7c28052"
+                                },
+                                {
+                                    "relative_path":  "stages/1_Imputer_5e478a985ef2/data/_SUCCESS",
+                                    "size_bytes":  0,
+                                    "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                },
+                                {
+                                    "relative_path":  "stages/1_Imputer_5e478a985ef2/data/part-00000-6254c977-2e2f-40bc-b9a2-bf2bd631694d-c000.snappy.parquet",
+                                    "size_bytes":  2217,
+                                    "sha256":  "47ae868fc6897fd649990dce9fc545ff54cbc1b7cdd69575e9cf23a3b256846b"
+                                },
+                                {
+                                    "relative_path":  "stages/1_Imputer_5e478a985ef2/metadata/._SUCCESS.crc",
+                                    "size_bytes":  8,
+                                    "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                                },
+                                {
+                                    "relative_path":  "stages/1_Imputer_5e478a985ef2/metadata/.part-00000-313f4296-04d5-481a-baf9-113555556afd-c000.txt.crc",
+                                    "size_bytes":  16,
+                                    "sha256":  "6b013235eedc4eff55a9ed28fb8b9b3db6caf9555f650971802c17a428984484"
+                                },
+                                {
+                                    "relative_path":  "stages/1_Imputer_5e478a985ef2/metadata/_SUCCESS",
+                                    "size_bytes":  0,
+                                    "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                },
+                                {
+                                    "relative_path":  "stages/1_Imputer_5e478a985ef2/metadata/part-00000-313f4296-04d5-481a-baf9-113555556afd-c000.txt",
+                                    "size_bytes":  559,
+                                    "sha256":  "3fe82e1faa64bab20605b76bf26476af13b373079f8466a9457847342c1efc0b"
+                                },
+                                {
+                                    "relative_path":  "stages/2_VectorAssembler_a9cf039869f7/metadata/._SUCCESS.crc",
+                                    "size_bytes":  8,
+                                    "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                                },
+                                {
+                                    "relative_path":  "stages/2_VectorAssembler_a9cf039869f7/metadata/.part-00000-15e163c3-5e61-44ee-a78d-77808a1f1907-c000.txt.crc",
+                                    "size_bytes":  12,
+                                    "sha256":  "4c508214b779e238abfd1b6acce0fb0a3f4f2d5c6a0f9ac3382acee7fe66d771"
+                                },
+                                {
+                                    "relative_path":  "stages/2_VectorAssembler_a9cf039869f7/metadata/_SUCCESS",
+                                    "size_bytes":  0,
+                                    "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                },
+                                {
+                                    "relative_path":  "stages/2_VectorAssembler_a9cf039869f7/metadata/part-00000-15e163c3-5e61-44ee-a78d-77808a1f1907-c000.txt",
+                                    "size_bytes":  436,
+                                    "sha256":  "360e6680f614ebeb31e8e7bc7d22dbbcee2d1c46b823f3f122e8a95eafda3bf7"
+                                },
+                                {
+                                    "relative_path":  "stages/3_GBTClassifier_7622d6eb1268/data/._SUCCESS.crc",
+                                    "size_bytes":  8,
+                                    "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                                },
+                                {
+                                    "relative_path":  "stages/3_GBTClassifier_7622d6eb1268/data/.part-00000-b5cad71a-568c-4d0a-ac5e-8292accaa40a-c000.snappy.parquet.crc",
+                                    "size_bytes":  480,
+                                    "sha256":  "32d76d9283d8d7e32790af1449d86ec747d00465a88894a38a85408a3bae061a"
+                                },
+                                {
+                                    "relative_path":  "stages/3_GBTClassifier_7622d6eb1268/data/_SUCCESS",
+                                    "size_bytes":  0,
+                                    "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                },
+                                {
+                                    "relative_path":  "stages/3_GBTClassifier_7622d6eb1268/data/part-00000-b5cad71a-568c-4d0a-ac5e-8292accaa40a-c000.snappy.parquet",
+                                    "size_bytes":  60176,
+                                    "sha256":  "2c7ef843bfa67cb610283f66902081dad4f1f6deeebbdf2b665e26eb1bd0e64b"
+                                },
+                                {
+                                    "relative_path":  "stages/3_GBTClassifier_7622d6eb1268/metadata/._SUCCESS.crc",
+                                    "size_bytes":  8,
+                                    "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                                },
+                                {
+                                    "relative_path":  "stages/3_GBTClassifier_7622d6eb1268/metadata/.part-00000-315745f9-8433-4c9c-81c1-7e5b0f1187e3-c000.txt.crc",
+                                    "size_bytes":  16,
+                                    "sha256":  "43b83e1b2915145de8d8ddc99c74e85488897b6bd1540392af82d8bea40a5b64"
+                                },
+                                {
+                                    "relative_path":  "stages/3_GBTClassifier_7622d6eb1268/metadata/_SUCCESS",
+                                    "size_bytes":  0,
+                                    "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                },
+                                {
+                                    "relative_path":  "stages/3_GBTClassifier_7622d6eb1268/metadata/part-00000-315745f9-8433-4c9c-81c1-7e5b0f1187e3-c000.txt",
+                                    "size_bytes":  811,
+                                    "sha256":  "4b48c915d61771f8d3b65e80eb629489e3f307486192e4e8a8ea05cad5e954f9"
+                                },
+                                {
+                                    "relative_path":  "stages/3_GBTClassifier_7622d6eb1268/treesMetadata/._SUCCESS.crc",
+                                    "size_bytes":  8,
+                                    "sha256":  "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d"
+                                },
+                                {
+                                    "relative_path":  "stages/3_GBTClassifier_7622d6eb1268/treesMetadata/.part-00000-578256a6-fd7c-44cc-9115-8bc4f90afbf9-c000.snappy.parquet.crc",
+                                    "size_bytes":  56,
+                                    "sha256":  "80517a3eda167ed98e16dd2b24d912cd6f7c65a3b532bf663bb15c2baa490811"
+                                },
+                                {
+                                    "relative_path":  "stages/3_GBTClassifier_7622d6eb1268/treesMetadata/_SUCCESS",
+                                    "size_bytes":  0,
+                                    "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                },
+                                {
+                                    "relative_path":  "stages/3_GBTClassifier_7622d6eb1268/treesMetadata/part-00000-578256a6-fd7c-44cc-9115-8bc4f90afbf9-c000.snappy.parquet",
+                                    "size_bytes":  6131,
+                                    "sha256":  "970322dd9aca7fba274018af22f35d86ce469eca3737d978b4b06130446ec239"
+                                }
+                            ]
+            }
+}

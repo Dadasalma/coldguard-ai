@@ -1,0 +1,58 @@
+\chapter{Problematique et cahier des charges}\label{chap:problematique}
+
+\section{Constat}
+
+La surveillance de la chaine du froid souffre d'un paradoxe : les donnees
+sont abundantes (capteurs embarques, geolocalisation, etat moteur) mais
+peu exploitees. Les approches \textbf{batch} nocturnes detectent les
+incidents \emph{apres coup} ; les approches \textbf{streaming} seules
+peinent a garantir l'idempotence, la reconciliation historique et la
+qualite. La problematique centrale de ColdGuard AI est donc :
+
+\begin{quote}
+Assurer une \textbf{reconciliation deterministe} entre donnees batch et
+flux temps reel, avec une qualite de donnees prouvee, des indicateurs
+reproductibles et un score de risque exploitable --- le tout orchestrable
+et tracable.
+\end{quote}
+
+\section{Exigences fonctionnelles}
+
+\begin{itemize}
+  \item \textbf{Ingestion hybride} : CDC PostgreSQL (Debezium/Kafka) pour
+        les dimensions metier + topic IoT pour la telemetrie.
+  \item \textbf{Stockage medallion} : Bronze append-only, Silver valide
+        et deduplique, Gold oriente analytique, canal Quarantine.
+  \item \textbf{Resilience streaming} : reprise sur checkpoint sans
+        perte ni doublon \emph{dans les scenarios de panne testes}
+        (bug \emph{kill-mid-commit} corrige ---
+        chapitre~\ref{chap:streaming}).
+  \item \textbf{Qualite} : regles metier explicites + suite
+        Great Expectations reelle (13 expectations).
+  \item \textbf{Analytique} : 10 indicateurs KPI calcules en Spark SQL.
+  \item \textbf{ML} : score de risque de degradation par expedition,
+        suivi MLflow, evaluation reproductible.
+  \item \textbf{Orchestration} : DAG Airflow (en pause par defaut) +
+        broker de soumission Spark controle.
+  \item \textbf{Restitution} : dashboard metier, Grafana, catalogue.
+\end{itemize}
+
+\section{Exigences non fonctionnelles}
+
+\begin{itemize}
+  \item \textbf{Tracabilite} : chaque ecriture porte sa provenance
+        (topic, partition, offset, timestamp Kafka).
+  \item \textbf{Reversibilite} : manifestes SHA-256, sauvegardes
+        horodatees avant toute modification, chemins de test isoles.
+  \item \textbf{Honnetete} : aucune fonction non verifiee n'est
+        presentee comme operationnelle ; les limites sont documentees.
+  \item \textbf{Confidentialite} : exclusion des donnees personnelles
+        (drivers) du CDC ; audit RGPD (chapitre~\ref{chap:rgpd}).
+\end{itemize}
+
+\section{Perimetre et hors-perimetre}
+
+Le projet couvre un \textbf{prototype academique complet} sur donnees
+synthetiques. Sont exclus : donnees reelles clients, SLA de production,
+haute disponibilite multi-noeuds, et mise en service du DAG de
+production (volontairement en pause).

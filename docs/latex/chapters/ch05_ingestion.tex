@@ -1,0 +1,58 @@
+\chapter{Ingestion : PostgreSQL, Debezium, Kafka et IoT}\label{chap:ingestion}
+
+\section{Sources}
+
+Kafka Distributed Messaging \cite{kafka_docs} et Debezium CDC
+\cite{debezium_docs} animent l'ingestion :
+
+\begin{itemize}
+  \item \textbf{Metadonnees metier} : PostgreSQL 16
+        (\texttt{data-generator/init\_postgres.sql}) --- tables
+        \texttt{carriers}, \texttt{products}, \texttt{trucks},
+        \texttt{shipments} et \texttt{drivers} (PII).
+  \item \textbf{Telemetrie IoT} : producteur/simulateur vers le topic
+        \texttt{coldguard.iot.telemetry}. Les evenements portent
+        \texttt{event\_id}, \texttt{truck\_id}, \texttt{shipment\_id},
+        \texttt{event\_time}, temperatures, humidite, coordinates,
+        vitesse, porte, compresseur.
+\end{itemize}
+
+\section{CDC Debezium}
+
+Le connecteur \texttt{coldguard-postgres-connector} (Debezium 2.6,
+decoder \texttt{pgoutput}) capture les changements des tables
+metier vers les topics \texttt{coldguard\_cdc.public.*}. Apres audit
+RGPD, la table \texttt{drivers} a ete \textbf{retiree de la liste des
+tables capturees} : les colonnes \texttt{full\_name}, \texttt{phone} et
+\texttt{cin\_number} ne transitent plus vers Kafka. Les messages
+historiques deja publies dans \texttt{coldguard\_cdc.public.drivers}
+restent presents (suppression de topic non autorisee) --- limite
+residuelle documentee au chapitre~\ref{chap:rgpd}.
+
+\section{Topics Kafka}
+
+\begin{itemize}
+  \item \texttt{coldguard.iot.telemetry} : flux telemetrie (prod).
+  \item \texttt{coldguard\_cdc.public.carriers|products|trucks|shipments}
+        : dimensions metier.
+  \item Topics de test dedies : \texttt{coldguard.test.iot.*}
+        (phase3a/b/c, phase3restart, p0fix, p0fail, demo).
+  \item Topics accidentels \texttt{colduard.*} (faute de frappe) :
+        conserves tels quels, volontairement non touches.
+  \item Les messages de test \texttt{k-*-b8fda655} injectes par un test
+        antérieur demeurent dans le topic de production --- identifiables
+        et inoffensifs (dedupliques/quarantaines en aval).
+\end{itemize}
+
+\section{Contrat de donnees}
+
+Le schéma canonique accepte les champs du simulateur
+(\texttt{internal\_temp\_c}, \texttt{humidity\_pct}, \texttt{speed\_kmh},
+\texttt{event\_time}) et les alias legacy (\texttt{temperature},
+\texttt{humidity}, \texttt{speed}, \texttt{timestamp}) uniquement comme
+repli documente. Les champs optionnels
+(\texttt{sensor\_id}, \texttt{geohash\_p5}, \texttt{duration\_minutes},
+\texttt{is\_thermal\_anomaly}) sont derives par des regles explicites :
+geohash precision 5 calcule par UDF quand absent, jamais fabrique.
+
+\input{figures/fig_02_ingestion.tex}

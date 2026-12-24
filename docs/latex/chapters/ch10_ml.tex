@@ -1,0 +1,90 @@
+\chapter{Analytique avancee : Spark SQL et machine learning}\label{chap:ml}
+
+\section{Spark SQL et requetes batch}
+
+L'analytique repose sur \texttt{gold\_analytics.sql} (requetes KPI
+historiques), \texttt{run\_gold\_kpis.py} (10 KPI, chapitre~\ref{chap:kpi})
+et \texttt{build\_gold\_batch.py} (construction des faits Gold en mode
+dry-run protege). Les jointures dimensionnelles relient
+\texttt{fact\_shipments} aux dimensions \texttt{dim\_*} ; la
+telemetry est agreggee en \texttt{fact\_telemetry} avant d'entrer dans
+les calculs de risque.
+
+\section{Features ML et dataset}
+
+Le dataset \texttt{synthetic\_v2} (seed 20261221) contient
+\textbf{600 expeditions synthetiques} generees par un simulateur a
+labels latents, sans aucun lien avec des donnees reelles. Le split
+train/test est realise \textbf{par hash de \texttt{shipment\_id}}
+(80/20, soit \textbf{494 train / 106 test}) : hacher l'identifiant
+d'expedition rend le split reproductible et \emph{shipment-aware}
+--- toutes les lignes d'une meme expedition restent du meme cote,
+ce qui evite la fuite d'information entre train et test. Le
+classifieur predit le label
+\texttt{high\_spoilage\_risk\_label} a partir de features agreggees
+par expedition : distance, humidite, temperatures moyenne et maximale,
+taux d'excursion, nombre d'anomalies, duree et type de produit
+(indexe par \texttt{StringIndexer}). Les 12 expeditions de
+\texttt{fact\_shipments} servent les KPI analytique
+(chapitre~\ref{chap:kpi}), pas l'entrainement ML.
+
+\section{Methodologie et resultats}
+
+Deux classifieurs Spark MLlib \cite{spark_docs} ont ete entraines et
+comparés (Table~\ref{tab:ml_metrics}) sur un pipeline identique
+(\texttt{StringIndexer(product\_type)} $\rightarrow$
+\texttt{Imputer(mediane)} $\rightarrow$ \texttt{VectorAssembler(8
+features)} $\rightarrow$ classifieur) :
+
+\begin{itemize}
+  \item \textbf{RandomForestClassifier} (run \texttt{5feb37b7...}) :
+        accuracy 0,726, ROC-AUC 0,702, rappel haut-risque 0,459 ;
+  \item \textbf{GBTClassifier} (run \texttt{2364c27e...}) :
+        accuracy 0,670, ROC-AUC 0,679, rappel haut-risque 0,405.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Metriques de classification --- classe haut-risque (experiment \texttt{ColdGuard-Spoilage-Risk-Evaluation}, 106 expeditions de test)}
+\label{tab:ml_metrics}
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+Metrique & RandomForestClassifier & GBTClassifier \\
+\midrule
+Accuracy (global) & 0.726 & 0.670 \\
+ROC-AUC & 0.702 & 0.679 \\
+Precision (haut risque) & 0.654 & 0.536 \\
+Rappel (haut risque) & \textbf{0.459} & \textbf{0.405} \\
+F1 (haut risque) & 0.540 & 0.462 \\
+Matrice de confusion (TN/FP/FN/TP) & 60 / 9 / 20 / 17 & 56 / 13 / 22 / 15 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les metriques etendues (precision, F1 et matrices de confusion par
+classe) proviennent des runs d'evaluation preserves de l'experience
+\texttt{ColdGuard-Spoilage-Risk-Evaluation} (id=2) et du rapport
+\texttt{audits/ml\_eval\_report\_20261223.json} ; les runs
+d'entrainement de l'experience id=1 ne conservent que accuracy,
+ROC-AUC et rappels par classe. Aucun run n'a ete modifie ni
+re-entrainé.
+
+Le \textbf{rappel} de la classe haut-risque est la metrique decisive :
+en chaine du froid, manquer une expedition a risque est plus couteux
+qu'une fausse alerte. Les deux modeles manquent cependant plus de la
+moitie des cas positifs --- limite documentee, liee a la taille et a la
+nature synthetique du dataset.
+
+\section{Limites ML honnetes}
+
+\begin{itemize}
+  \item Jeu de donnees synthetique (600 expeditions) : puissance
+        statistique faible.
+  \item Pas de validation croisee temporelle ni de calibration des
+        probabilites ; les metriques etendues viennent du jeu de test
+        unique (106 expeditions).
+  \item Pas de retrainement effectue en phase de finalisation
+        (protection des runs preserves).
+\end{itemize}
+
+\input{figures/fig_06_ml.tex}

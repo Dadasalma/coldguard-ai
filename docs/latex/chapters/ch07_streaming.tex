@@ -1,0 +1,84 @@
+\chapter{Pipeline streaming, checkpoints et resilience (correctif P0)}\label{chap:streaming}
+
+\section{Pipeline}
+
+\texttt{spark-jobs/streaming/bronze\_silver\_pipeline.py} (appele aussi
+via le wrapper \texttt{stream\_telemetry.py}) realise :
+
+\begin{enumerate}
+  \item lecture Kafka $\rightarrow$ ecriture \textbf{Bronze} Delta append-only
+        (checkpoint \texttt{<ckpt>/bronze}) ;
+  \item lecture Delta Bronze $\rightarrow$ \texttt{foreachBatch} unique qui :
+        classifie via \texttt{\_first\_reason}, ecrit Silver par
+        anti-join \texttt{event\_id}, ecrit Quarantine par anti-join
+        (\texttt{partition}, \texttt{offset}) --- checkpoint unique
+        \texttt{<ckpt>/silver\_quarantine}.
+\end{enumerate}
+
+\section{Le bug P0 : kill-mid-commit}
+
+La version initiale utilisait deux sinks separes alimentes par
+\texttt{withWatermark().dropDuplicates(["event\_id"])} --- un operateur
+\emph{stateful} dont le state store peut committer \emph{avant} que
+l'ecriture Delta soit durable. Un kill dans la fenetre de commit laisse
+l'etat de deduplication en avance sur Silver ; au replay, les
+\texttt{event\_id} sont consideres vus et silencieusement perdus
+(observe : \texttt{RESTART-B1}/\texttt{RESTART-B2} perdus lors du test
+de restart de Phase~3).
+
+\section{Correctif}
+
+Suppression complete du state store : le checkpoint ne contient plus
+que \texttt{commits/}, \texttt{offsets/} et \texttt{sources/}. Les
+appends idempotents rendent tout rejeu sur ; un batch echoue = rejoue,
+jamais perdu ni duplique. \texttt{DeltaTable.merge} n'a pas ete utilise
+(absence du client Python \texttt{delta-spark}) ; l'anti-jointure +
+append Delta offre la meme semantique \emph{insert-only}, premiere
+valeur gagnee.
+
+\section{Preuves experimentales (topics isoles \texttt{coldguard.test.*})}
+
+\begin{table}[htbp]
+\centering
+\caption{Scenarios de validation du correctif}
+\begin{tabularx}{\linewidth}{Xcc}
+\toprule
+Scenario & Resultat & Preuve \\
+\midrule
+Batch normal (doublon intra-batch) & silver=1, quarantine=3 & \texttt{stream\_p0fix} \\
+Batch B (doublon inter-batch, 2 valides, 1 invalide) & silver=3, quarantine=4 & idem \\
+Reprise checkpoint sans nouveau message & comptes stables & idem \\
+\textbf{Echec injecte} (\texttt{--test-fail-quarantine-merge}) apres ecriture Silver & bronze=3, silver=2, quarantine=0 & \texttt{stream\_p0fail} \\
+\textbf{Replay} du batch echoue & silver\_written=0, quarantine\_written=1 & rejeu idempotent dans ce scenario \\
+Demo live (\texttt{coldguard.test.iot.demo}) & bronze=6, silver=1, quarantine=4 & \texttt{demo\_stream} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le test demo a meme capture une execution \emph{reelle} du correctif :
+l'arret programme est tombe entre l'ecriture Silver et l'ecriture
+Quarantine (fenetre P0 exacte) ; la reprise sur le meme checkpoint a
+complete la quarantaine sans dupliquer Silver.
+
+\textbf{Portee de la preuve :} l'idempotence de rejeu a ete validee
+uniquement dans ces scenarios de panne/reprise isoles
+(\texttt{coldguard.test.*}, chemins \texttt{\_tmp/}). Elle ne constitue
+ni une garantie universelle sans-perte ni un \emph{exactly-once} formel
+en production ; des pannes hors fenetre testee (ex. kill entre
+l'anti-jointure et l'append, multi-noeuds, recharge Kafka) restent a
+documenter et verifier.
+
+\section{Limites honnetes}
+
+\begin{itemize}
+  \item L'anti-jointure relit la table cible a chaque batch --- acceptable
+        a l'echelle demo ; une montée en volume justifierait
+        \texttt{DeltaTable.merge} (client \texttt{delta-spark} requis).
+  \item Idempotence de rejeu $\neq$ garantie \emph{exactly-once}
+        formelle ; la reconciliation Lambda reste le filet de
+        correction.
+  \item La deduplication inter-batch des doublons valides est geree
+        par exclusion (pas de compteur expose).
+\end{itemize}
+
+\input{figures/fig_05_streaming.tex}

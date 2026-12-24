@@ -1,0 +1,72 @@
+\chapter{Lakehouse Delta : Bronze, Silver, Gold, Quarantine}\label{chap:lakehouse}
+
+\section{Modele medallion}
+
+Le stockage suit l'architecture medaillon \cite{medallion_lakehouse}
+sur Delta Lake \cite{delta_docs} :
+
+\begin{itemize}
+  \item \textbf{Bronze} : append-only, payload brut Kafka + metadonnees
+        (\texttt{topic}, \texttt{partition}, \texttt{offset},
+        \texttt{kafka\_timestamp}, \texttt{ingested\_at}). Jamais
+        modifie --- source de verite pour tout replay.
+  \item \textbf{Silver} : typage, validation, dedoublonnage. Cle
+        metier \texttt{event\_id} unique.
+  \item \textbf{Quarantine} : rejets avec \texttt{quarantine\_reason}
+        explicite et \texttt{quarantined\_at} --- cle technique
+        (\texttt{kafka\_partition}, \texttt{kafka\_offset}).
+  \item \textbf{Gold} : dimensions (carrier, product, truck, date,
+        geo\_zone) et faits (shipments, spoilage\_risk, telemetry)
+        orientes analytique.
+\end{itemize}
+
+\section{Etat des tables (audit lecture seule)}
+
+\begin{table}[htbp]
+\centering
+\caption{Inventaire des datasets (catalogue genere, 12 entrees)}
+\begin{tabularx}{\linewidth}{lXl}
+\toprule
+Dataset & Role & Contenu \\
+\midrule
+\texttt{silver/telemetry} & Silver & 72 evenements types (demo) \\
+\texttt{gold/fact\_shipments} & Gold & 12 expeditions \\
+\texttt{gold/fact\_spoilage\_risk} & Gold & 12 scores de risque \\
+\texttt{gold/fact\_telemetry} & Gold & 72 evenements agreges \\
+\texttt{gold/dim\_*} & Gold & carrier, product, truck (5), date, geo\_zone (3) \\
+\texttt{quarantine/reconciled\_idem\_test} & Quarantaine & tests idempotence \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le catalogue complet (schema, partitionnement, lineage table-level)
+est genere par \texttt{spark-jobs/ops/generate\_catalog.py} dans
+\texttt{catalog/}.
+
+\section{Ecritures et protections}
+
+Toutes les ecritures Gold de production sont \textbf{protegees} :
+\texttt{build\_gold\_batch.py} exige \texttt{--allow-production-write}
+et le broker l'invoque en \texttt{--dry-run} (0 ecriture verifiee).
+Les validations utilisent des chemins \texttt{\_tmp/} dedies ; les tables
+existantes ne sont jamais ecrasees (pas de \texttt{mode("overwrite")}
+sur les assets proteges).
+
+\section{Idempotence des ecritures Silver/Quarantine}
+
+Depuis le correctif P0 (chapitre~\ref{chap:streaming}), chaque
+micro-batch est ecrit par \emph{anti-jointure} sur cle metier puis
+append Delta :
+
+\begin{itemize}
+  \item Silver : anti-join sur \texttt{event\_id} --- une expedition
+        d'evenement n'apparait qu'une fois ;
+  \item Quarantine : anti-join sur (\texttt{kafka\_partition},
+        \texttt{kafka\_offset}) --- le rejeu d'un meme message ne peut
+        pas dupliquer sa ligne de quarantaine.
+\end{itemize}
+
+Premier ecrit gagne : aucune mise a jour n'est effectuee sur les
+lignes existantes, ce qui preserve la semantique append-only.
+
+\input{figures/fig_04_medallion.tex}

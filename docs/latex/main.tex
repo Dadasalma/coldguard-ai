@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper,twoside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{a4paper, top=2.3cm, bottom=2.3cm, left=2.3cm, right=2.3cm}
+\setlength{\parskip}{6pt}
+\sloppy
+\usepackage{xcolor}
+\definecolor{emsiNavy}{RGB}{15,35,66}
+\definecolor{emsiBlue}{RGB}{24,84,148}
+\definecolor{emsiTeal}{RGB}{0,145,155}
+\usepackage{titlesec}
+\renewcommand{\chaptername}{Chapitre}
+\titleformat{\chapter}[display]{\normalfont\Large\bfseries\color{emsiNavy}}{Chapitre \thechapter}{10pt}{\LARGE}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\color{emsiBlue}\small\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\color{emsiNavy}\small\thepage}
+\fancyfoot[LO,RE]{\color{emsiTeal}\small ColdGuard AI -- EMSI}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{pdflscape}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\tikzset{
+  cgbox/.style={rectangle, rounded corners=3pt, draw=emsiNavy, fill=white, line width=0.8pt, minimum width=2.2cm, minimum height=0.85cm, align=center, font=\footnotesize},
+  cgarrow/.style={->, line width=0.9pt, draw=emsiBlue}
+}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=emsiNavy, citecolor=emsiTeal, urlcolor=emsiBlue, hypertexnames=false}
+\usepackage{cleveref}
+\usepackage{url}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  {\color{emsiNavy}\rule{\linewidth}{2pt}}\\[0.4cm]
+  {\Large\bfseries\color{emsiNavy} Ecole Marocaine des Sciences de l'Ingenierie (EMSI) --- Casablanca}\\[0.3cm]
+\includegraphics[width=3.8cm,height=2.2cm,keepaspectratio]{figures/logo_emsi.png}\\[0.5cm]
+{\normalsize\color{emsiBlue} Filiere : Informatique et Reseaux --- IA \& Data Science}\\[0.15cm]
+{\normalsize\color{emsiBlue} Annee universitaire : 2026--2027}\\[1.3cm]  {\Huge\bfseries\color{emsiNavy} COLDGUARD AI}\\[0.2cm]
+  {\large\color{emsiBlue} Plateforme decisionnelle Big Data pour la surveillance de la chaine du froid}\\[1.0cm]
+  {\large\textbf{Nature du document :} Rapport technique de projet Big Data}\\[0.5cm]
+  {\normalsize Membres du groupe :}\\[0.15cm]
+  {\normalsize Salma AIT DADA \\ Hamza MOUSSAID \\ Ayoub KHERRAF}\\[0.4cm]
+  {\normalsize Encadrant pedagogique : Mme Lamia KARIM}\\[1.0cm]
+  {\color{emsiTeal}\rule{\linewidth}{1.2pt}}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/ch01_intro.tex}
+\input{chapters/ch02_problematique.tex}
+\input{chapters/ch03_lambda.tex}
+\input{chapters/ch04_architecture.tex}
+\input{chapters/ch05_ingestion.tex}
+\input{chapters/ch06_lakehouse.tex}
+\input{chapters/ch07_streaming.tex}
+\input{chapters/ch08_qualite.tex}
+\input{chapters/ch09_kpi.tex}
+\input{chapters/ch10_ml.tex}
+\input{chapters/ch11_airflow.tex}
+\input{chapters/ch12_dashboard.tex}
+\input{chapters/ch13_catalogue.tex}
+\input{chapters/ch14_rgpd.tex}
+\input{chapters/ch15_conclusion.tex}
+
+\appendix
+\input{chapters/annexes.tex}
+\input{chapters/annex_contributions.tex}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

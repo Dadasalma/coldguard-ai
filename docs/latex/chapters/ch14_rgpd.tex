@@ -1,0 +1,57 @@
+\chapter{Securite et conformite RGPD}\label{chap:rgpd}
+
+Ce chapitre evalue le traitement au regard du RGPD
+\cite{gdpr_regulation} (Reglement (UE) 2016/679), sans pretendre a une
+conformite certifiee.
+
+\section{Inventaire des donnees personnelles}
+
+La seule table contenant des PII est \texttt{drivers} (PostgreSQL) :
+\texttt{full\_name}, \texttt{phone}, \texttt{cin\_number}. Aucun autre
+schema (Silver, Gold, features ML, KPI) ne propage ces colonnes ---
+verifie par inspection des schemas Delta et des 8 features ML.
+
+\section{Mesures prises}
+
+\textbf{1. Exclusion CDC} : le connecteur Debezium
+\texttt{postgres-cdc.json} a ete modifie pour exclure
+\texttt{public.drivers} de la liste des tables capturees. Les messages
+dej a publies dans le topic historique
+\texttt{coldguard\_cdc.public.drivers} ne peuvent pas etre supprimes
+(suppression de topic non autorisee) --- ils restent un residu
+residuel documente.
+
+\textbf{2. Pseudonymisation} : \texttt{pseudonymize.py} existe dans le
+projet mais \textbf{n'est pas cable} au pipeline --- limite documentee.
+
+\textbf{3. Secrets} : aucun secret en clair dans le depot ; les mots
+de passe sont injectes par variables d'environnement compose
+(postgres, airflow, grafana admin).
+
+\textbf{4. Acces} : UI Spark/Kafka-UI/MLflow sans authentification ---
+acceptable en demo, a durcir en production.
+
+\section{Limites residuelles}
+
+\begin{itemize}
+  \item Historique \texttt{coldguard\_cdc.public.drivers} : PII encore
+        presente dans le topic Kafka (purge non autorisee).
+  \item Pas de politique de retention ni de procedure d'effacement
+        (droit a l'oubli) implementee.
+  \item Grafana utilise les credentials par defaut
+        (admin/admin) --- a changer en production.
+  \item Le pseudonymiseur n'est pas integre au flux : les donnees
+        pseudonymisees ne sont pas produites automatiquement.
+\end{itemize}
+
+\section{Recommandations}
+
+\begin{itemize}
+  \item Activer l'authentification sur les UI d'administration.
+  \item Definir une politique de retention Kafka/Delta pour les topics
+        CDC historiques.
+  \item Cabler \texttt{pseudonymize.py} en amont du CDC si de nouvelles
+        PII apparaissent.
+  \item Documenter la base legale du traitement (donnees synthetiques
+        pour la demo ; consentement requis en production).
+\end{itemize}

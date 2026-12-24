@@ -1,0 +1,234 @@
+{
+  "generated_at_utc": "20261223_023946",
+  "data_path": "/home/jovyan/work/coldguard_v2/data/fact_spoilage_risk_synthetic_v2.parquet",
+  "dataset_version": "synthetic_v2",
+  "split_strategy": "pmod(abs(hash(shipment_id)),100) >= 80",
+  "train_rows": 494,
+  "test_rows": 106,
+  "shipment_overlap": 0,
+  "verify_only": false,
+  "models": {
+    "rf": {
+      "model_key": "rf",
+      "model_path": "/home/jovyan/work/coldguard_v2/artifacts/RandomForestClassifier_v2_20261221_232621/spark_model",
+      "mlflow_run_id": "5feb37b7ce0047929f745b7d1f8babcb",
+      "algorithm": "RandomForestClassifier_v2",
+      "pipeline_audit": {
+        "num_stages": 4,
+        "stages": [
+          {
+            "class": "StringIndexerModel",
+            "params": {
+              "handleInvalid": "keep",
+              "outputCol": "product_idx",
+              "stringOrderType": "frequencyDesc",
+              "inputCol": "product_type"
+            }
+          },
+          {
+            "class": "ImputerModel",
+            "params": {
+              "missingValue": "nan",
+              "outputCol": "ImputerModel_58010686f945__output",
+              "relativeError": "0.001",
+              "strategy": "median",
+              "inputCols": "['distance_km', 'humidity_pct', 'avg_temp_c', 'max_temp_c', 'excursion_rate', 'anomaly_count', 'duration_minutes']",
+              "outputCols": "['distance_km_imp', 'humidity_pct_imp', 'avg_temp_c_imp', 'max_temp_c_imp', 'excursion_rate_imp', 'anomaly_count_imp', 'duration_minutes_imp']"
+            }
+          },
+          {
+            "class": "VectorAssembler",
+            "params": {
+              "handleInvalid": "error",
+              "outputCol": "features",
+              "inputCols": "['distance_km_imp', 'humidity_pct_imp', 'avg_temp_c_imp', 'max_temp_c_imp', 'excursion_rate_imp', 'anomaly_count_imp', 'duration_minutes_imp', 'product_idx']"
+            }
+          },
+          {
+            "class": "RandomForestClassificationModel",
+            "params": {
+              "bootstrap": "True",
+              "cacheNodeIds": "False",
+              "checkpointInterval": "10",
+              "featureSubsetStrategy": "auto",
+              "featuresCol": "features",
+              "impurity": "gini",
+              "labelCol": "high_spoilage_risk_label",
+              "leafCol": "",
+              "maxBins": "32",
+              "maxDepth": "6",
+              "maxMemoryInMB": "256",
+              "minInfoGain": "0.0",
+              "minInstancesPerNode": "1",
+              "minWeightFractionPerNode": "0.0",
+              "numTrees": "80",
+              "predictionCol": "prediction",
+              "probabilityCol": "probability",
+              "rawPredictionCol": "rawPrediction",
+              "seed": "20261221",
+              "subsamplingRate": "1.0"
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "n": 106,
+        "accuracy": 0.7264150943396226,
+        "macro_precision": 0.7019230769230769,
+        "macro_recall": 0.6645123384253819,
+        "macro_f1": 0.6725258335996591,
+        "weighted_precision": 0.7164368650217707,
+        "weighted_recall": 0.7264150943396226,
+        "weighted_f1": 0.7126294694991668,
+        "per_class": {
+          "0": {
+            "precision": 0.75,
+            "recall": 0.8695652173913043,
+            "f1": 0.8053691275167786,
+            "support": 69,
+            "tp": 60,
+            "fp": 20,
+            "fn": 9
+          },
+          "1": {
+            "precision": 0.6538461538461539,
+            "recall": 0.4594594594594595,
+            "f1": 0.5396825396825398,
+            "support": 37,
+            "tp": 17,
+            "fp": 9,
+            "fn": 20
+          }
+        },
+        "confusion": {
+          "label_0_pred_0": 60,
+          "label_0_pred_1": 9,
+          "label_1_pred_0": 20,
+          "label_1_pred_1": 17
+        },
+        "roc_auc": 0.7015276145710928,
+        "pr_auc": 0.6344527637081615
+      },
+      "delta_vs_reference": {
+        "accuracy": 0.0,
+        "roc_auc": 0.0,
+        "weighted_f1": -1.1102230246251565e-16,
+        "precision_class_1": 0.0,
+        "recall_class_1": 0.0
+      },
+      "predictions_path": "/home/jovyan/work/coldguard_stage/lakehouse/_tmp/ml_eval/eval_20261223_023946/predictions_rf"
+    },
+    "gbt": {
+      "model_key": "gbt",
+      "model_path": "/home/jovyan/work/coldguard_v2/artifacts/GBTClassifier_v2_20261221_232621/spark_model",
+      "mlflow_run_id": "2364c27ed31845fda665a8bca9c053f2",
+      "algorithm": "GBTClassifier_v2",
+      "pipeline_audit": {
+        "num_stages": 4,
+        "stages": [
+          {
+            "class": "StringIndexerModel",
+            "params": {
+              "handleInvalid": "keep",
+              "outputCol": "product_idx",
+              "stringOrderType": "frequencyDesc",
+              "inputCol": "product_type"
+            }
+          },
+          {
+            "class": "ImputerModel",
+            "params": {
+              "missingValue": "nan",
+              "outputCol": "ImputerModel_7c2ab9d8895a__output",
+              "relativeError": "0.001",
+              "strategy": "median",
+              "inputCols": "['distance_km', 'humidity_pct', 'avg_temp_c', 'max_temp_c', 'excursion_rate', 'anomaly_count', 'duration_minutes']",
+              "outputCols": "['distance_km_imp', 'humidity_pct_imp', 'avg_temp_c_imp', 'max_temp_c_imp', 'excursion_rate_imp', 'anomaly_count_imp', 'duration_minutes_imp']"
+            }
+          },
+          {
+            "class": "VectorAssembler",
+            "params": {
+              "handleInvalid": "error",
+              "outputCol": "features",
+              "inputCols": "['distance_km_imp', 'humidity_pct_imp', 'avg_temp_c_imp', 'max_temp_c_imp', 'excursion_rate_imp', 'anomaly_count_imp', 'duration_minutes_imp', 'product_idx']"
+            }
+          },
+          {
+            "class": "GBTClassificationModel",
+            "params": {
+              "cacheNodeIds": "False",
+              "checkpointInterval": "10",
+              "featureSubsetStrategy": "all",
+              "featuresCol": "features",
+              "impurity": "variance",
+              "labelCol": "high_spoilage_risk_label",
+              "leafCol": "",
+              "lossType": "logistic",
+              "maxBins": "32",
+              "maxDepth": "4",
+              "maxIter": "40",
+              "maxMemoryInMB": "256",
+              "minInfoGain": "0.0",
+              "minInstancesPerNode": "1",
+              "minWeightFractionPerNode": "0.0",
+              "predictionCol": "prediction",
+              "probabilityCol": "probability",
+              "rawPredictionCol": "rawPrediction",
+              "seed": "20261221",
+              "stepSize": "0.1",
+              "subsamplingRate": "1.0",
+              "validationTol": "0.01"
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "n": 106,
+        "accuracy": 0.6698113207547169,
+        "macro_precision": 0.6268315018315018,
+        "macro_recall": 0.6084998041519781,
+        "macro_f1": 0.6117216117216118,
+        "weighted_precision": 0.6543385859423595,
+        "weighted_recall": 0.6698113207547169,
+        "weighted_f1": 0.6570599212108647,
+        "per_class": {
+          "0": {
+            "precision": 0.717948717948718,
+            "recall": 0.8115942028985508,
+            "f1": 0.7619047619047619,
+            "support": 69,
+            "tp": 56,
+            "fp": 22,
+            "fn": 13
+          },
+          "1": {
+            "precision": 0.5357142857142857,
+            "recall": 0.40540540540540543,
+            "f1": 0.46153846153846156,
+            "support": 37,
+            "tp": 15,
+            "fp": 13,
+            "fn": 22
+          }
+        },
+        "confusion": {
+          "label_0_pred_0": 56,
+          "label_0_pred_1": 13,
+          "label_1_pred_0": 22,
+          "label_1_pred_1": 15
+        },
+        "roc_auc": 0.6792009400705052,
+        "pr_auc": 0.6317324899114912
+      },
+      "delta_vs_reference": {
+        "accuracy": 0.0,
+        "roc_auc": 1.1102230246251565e-16,
+        "weighted_f1": 1.1102230246251565e-16,
+        "precision_class_1": 0.0,
+        "recall_class_1": 0.0
+      },
+      "predictions_path": "/home/jovyan/work/coldguard_stage/lakehouse/_tmp/ml_eval/eval_20261223_023946/predictions_gbt"
+    }
+  }
+}

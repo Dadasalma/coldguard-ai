@@ -1,0 +1,17 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=1.0cm and 1.3cm, >=Stealth]
+    \node[cgbox] (raw) {Flux Entrants};
+    \node[cgbox, above right=0.5cm and 1.2cm of raw] (batch) {Batch Layer\\(Delta / Reconcile)};
+    \node[cgbox, below right=0.5cm and 1.2cm of raw] (speed) {Speed Layer\\(Streaming / Silver)};
+    \node[cgbox, below right=0.5cm and 1.2cm of batch, fill=emsiTeal!12] (rec) {Reconciliation\\(event\_id)};
+    \node[cgbox, right=of rec] (serve) {Serving Layer\\(Gold / KPI / ML)};
+    \draw[cgarrow] (raw) -- (batch);
+    \draw[cgarrow] (raw) -- (speed);
+    \draw[cgarrow] (batch) -- (rec);
+    \draw[cgarrow] (speed) -- (rec);
+    \draw[cgarrow] (rec) -- (serve);
+  \end{tikzpicture}
+  \caption{Architecture Lambda : separation batch/speed, reconciliation et couche de service.}
+  \label{fig:arch_lambda}
+\end{figure}

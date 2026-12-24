@@ -1,0 +1,295 @@
+{
+  "report": "gold_kpis",
+  "generated_at_utc": "2026-12-23T03:50:27.107563+00:00",
+  "gold_root": "/home/jovyan/work/coldguard_stage/lakehouse/gold",
+  "silver_path": "/home/jovyan/work/coldguard_stage/lakehouse/silver/telemetry",
+  "silver_telemetry_available": true,
+  "gold_tables": {
+    "fact_shipments": 12,
+    "fact_spoilage_risk": 12,
+    "fact_telemetry": 72,
+    "dim_carrier": 1,
+    "dim_product": 1,
+    "dim_date": 1,
+    "dim_truck": 5,
+    "dim_geo_zone": 3
+  },
+  "data_origin": "synthetic_demo",
+  "kpis": {
+    "KPI_1": {
+      "name": "daily_shipment_volume_and_duration",
+      "description": "Shipments per date_key with average duration (minutes).",
+      "row_count": 1,
+      "rows_returned": 1,
+      "truncated": false,
+      "data": [
+        {
+          "date_key": 20261221,
+          "shipment_count": 12,
+          "avg_duration_minutes": 172.08333333333334
+        }
+      ]
+    },
+    "KPI_2": {
+      "name": "fleet_excursion_performance_by_truck",
+      "description": "Per-truck mean excursion rate, shipment count and mean temperature.",
+      "row_count": 5,
+      "rows_returned": 5,
+      "truncated": false,
+      "data": [
+        {
+          "truck_id": "TRUCK-MA-042",
+          "shipment_count": 3,
+          "avg_excursion_rate": 0.5555666666666667,
+          "avg_temp_c": 12.076666666666666
+        },
+        {
+          "truck_id": "TRUCK-MA-018",
+          "shipment_count": 2,
+          "avg_excursion_rate": 0.33335,
+          "avg_temp_c": 7.015000000000001
+        },
+        {
+          "truck_id": "TRUCK-MA-033",
+          "shipment_count": 2,
+          "avg_excursion_rate": 0.33335,
+          "avg_temp_c": 7.164999999999999
+        },
+        {
+          "truck_id": "TRUCK-MA-021",
+          "shipment_count": 2,
+          "avg_excursion_rate": 0.1667,
+          "avg_temp_c": 4.18
+        },
+        {
+          "truck_id": "TRUCK-MA-010",
+          "shipment_count": 3,
+          "avg_excursion_rate": 0.0,
+          "avg_temp_c": 2.4
+        }
+      ]
+    },
+    "KPI_3": {
+      "name": "high_risk_shipments_by_geo_zone",
+      "description": "High-spoilage-risk shipment counts per geohash_p5 zone.",
+      "row_count": 2,
+      "rows_returned": 2,
+      "truncated": false,
+      "data": [
+        {
+          "geohash_p5": "evfwg",
+          "high_risk_shipment_count": 3
+        },
+        {
+          "geohash_p5": "evfwe",
+          "high_risk_shipment_count": 2
+        }
+      ]
+    },
+    "KPI_4": {
+      "name": "spoilage_risk_label_distribution",
+      "description": "Shipment counts by high_spoilage_risk_label.",
+      "row_count": 2,
+      "rows_returned": 2,
+      "truncated": false,
+      "data": [
+        {
+          "high_spoilage_risk_label": 0,
+          "shipment_count": 7
+        },
+        {
+          "high_spoilage_risk_label": 1,
+          "shipment_count": 5
+        }
+      ]
+    },
+    "KPI_5": {
+      "name": "per_shipment_humidity_excursion",
+      "description": "Per-shipment average humidity and humidity excursion rate (humidity > 85% or < 20%), joined from Silver telemetry.",
+      "row_count": 12,
+      "rows_returned": 12,
+      "truncated": false,
+      "data": [
+        {
+          "shipment_id": "SHP-2026-001",
+          "truck_id": "TRUCK-MA-010",
+          "avg_humidity": 81.66666666666667,
+          "humidity_excursion_rate": "0E-16"
+        },
+        {
+          "shipment_id": "SHP-2026-002",
+          "truck_id": "TRUCK-MA-042",
+          "avg_humidity": 81.66666666666667,
+          "humidity_excursion_rate": "0E-16"
+        },
+        {
+          "shipment_id": "SHP-2026-003",
+          "truck_id": "TRUCK-MA-018",
+          "avg_humidity": 81.66666666666667,
+          "humidity_excursion_rate": "0E-16"
+        },
+        {
+          "shipment_id": "SHP-2026-004",
+          "truck_id": "TRUCK-MA-042",
+          "avg_humidity": 81.66666666666667,
+          "humidity_excursion_rate": "0E-16"
+        },
+        {
+          "shipment_id": "SHP-2026-005",
+          "truck_id": "TRUCK-MA-021",
+          "avg_humidity": 81.66666666666667,
+          "humidity_excursion_rate": "0E-16"
+        },
+        {
+          "shipment_id": "SHP-2026-006",
+          "truck_id": "TRUCK-MA-033",
+          "avg_humidity": 81.66666666666667,
+          "humidity_excursion_rate": "0E-16"
+        },
+        {
+          "shipment_id": "SHP-2026-007",
+          "truck_id": "TRUCK-MA-042",
+          "avg_humidity": 81.66666666666667,
+          "humidity_excursion_rate": "0E-16"
+        },
+        {
+          "shipment_id": "SHP-2026-008",
+          "truck_id": "TRUCK-MA-010",
+          "avg_humidity": 81.66666666666667,
+          "humidity_excursion_rate": "0E-16"
+        },
+        {
+          "shipment_id": "SHP-2026-009",
+          "truck_id": "TRUCK-MA-018",
+          "avg_humidity": 81.66666666666667,
+          "humidity_excursion_rate": "0E-16"
+        },
+        {
+          "shipment_id": "SHP-2026-010",
+          "truck_id": "TRUCK-MA-021",
+          "avg_humidity": 81.66666666666667,
+          "humidity_excursion_rate": "0E-16"
+        },
+        {
+          "shipment_id": "SHP-2026-011",
+          "truck_id": "TRUCK-MA-033",
+          "avg_humidity": 81.66666666666667,
+          "humidity_excursion_rate": "0E-16"
+        },
+        {
+          "shipment_id": "SHP-2026-012",
+          "truck_id": "TRUCK-MA-010",
+          "avg_humidity": 81.66666666666667,
+          "humidity_excursion_rate": "0E-16"
+        }
+      ]
+    },
+    "KPI_6": {
+      "name": "fleet_spoilage_risk_rate",
+      "description": "Share of high-risk shipments and mean excursion rate fleet-wide.",
+      "row_count": 1,
+      "rows_returned": 1,
+      "truncated": false,
+      "data": [
+        {
+          "total_shipments": 12,
+          "high_risk_shipments": 5,
+          "high_risk_rate": "0.4166666666666667",
+          "avg_excursion_rate": 0.27779166666666666
+        }
+      ]
+    },
+    "KPI_7": {
+      "name": "worst_trucks_composite",
+      "description": "Worst trucks by composite of excursion rate, anomaly rate and high-risk count.",
+      "row_count": 5,
+      "rows_returned": 5,
+      "truncated": false,
+      "data": [
+        {
+          "truck_id": "TRUCK-MA-042",
+          "shipment_count": 3,
+          "avg_excursion_rate": 0.5555666666666667,
+          "avg_anomaly_rate": "0.55555555555555556667",
+          "high_risk_count": 3
+        },
+        {
+          "truck_id": "TRUCK-MA-018",
+          "shipment_count": 2,
+          "avg_excursion_rate": 0.33335,
+          "avg_anomaly_rate": "0.33333333333333335000",
+          "high_risk_count": 1
+        },
+        {
+          "truck_id": "TRUCK-MA-033",
+          "shipment_count": 2,
+          "avg_excursion_rate": 0.33335,
+          "avg_anomaly_rate": "0.33333333333333335000",
+          "high_risk_count": 1
+        },
+        {
+          "truck_id": "TRUCK-MA-021",
+          "shipment_count": 2,
+          "avg_excursion_rate": 0.1667,
+          "avg_anomaly_rate": "0.16666666666666670000",
+          "high_risk_count": 0
+        },
+        {
+          "truck_id": "TRUCK-MA-010",
+          "shipment_count": 3,
+          "avg_excursion_rate": 0.0,
+          "avg_anomaly_rate": "0E-20",
+          "high_risk_count": 0
+        }
+      ]
+    },
+    "KPI_8": {
+      "name": "temperature_excursion_exposure",
+      "description": "Shipments with non-zero excursion rate and temperature extremes.",
+      "row_count": 1,
+      "rows_returned": 1,
+      "truncated": false,
+      "data": [
+        {
+          "total_shipments": 12,
+          "shipments_with_excursion": 8,
+          "excursion_exposure_rate": "0.6666666666666667",
+          "avg_max_temp_c": 8.166666666666666,
+          "worst_max_temp_c": 14.6
+        }
+      ]
+    },
+    "KPI_9": {
+      "name": "daily_spoilage_risk_trend",
+      "description": "Daily shipment count vs high-risk count (time trend).",
+      "row_count": 1,
+      "rows_returned": 1,
+      "truncated": false,
+      "data": [
+        {
+          "date_key": 20261221,
+          "shipment_count": 12,
+          "high_risk_count": 5,
+          "risk_rate": "0.4166666666666667"
+        }
+      ]
+    },
+    "KPI_10": {
+      "name": "telemetry_volume_anomaly_freshness",
+      "description": "Telemetry events per day, thermal-anomaly rate and latest event timestamp.",
+      "row_count": 1,
+      "rows_returned": 1,
+      "truncated": false,
+      "data": [
+        {
+          "date_key": 20261221,
+          "telemetry_events": 72,
+          "anomaly_rate": "0.27778",
+          "avg_temperature": 6.680555555555556,
+          "latest_event_time": "2026-12-21T14:45:00"
+        }
+      ]
+    }
+  },
+  "kpi_errors": {}
+}

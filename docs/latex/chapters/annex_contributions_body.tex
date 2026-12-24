@@ -1,0 +1,94 @@
+﻿\begin{center}
+{\Large\bfseries\color{emsiNavy} Fiche de repartition des taches\\[2pt]
+et des contributions --- ColdGuard AI}
+\end{center}
+
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{ll}
+Institution & EMSI Casablanca \\
+Filiere & Informatique et Reseaux --- IA \& Data Science \\
+Annee universitaire & 2026--2027 \\
+Encadrant & Mme Lamia KARIM \\
+Statut & \textbf{Fiche de répartition des contributions} \\
+\end{tabular}
+\end{center}
+
+\vspace{6pt}
+La presente fiche propose une repartition des responsabilites au sein
+du groupe. Elle est fournie \emph{a titre de proposition} : elle
+n'engage le groupe qu'apres validation et signature de chaque membre
+(case \`a signer en bas de document). Aucune contribution individuelle
+n'est chiffree en pourcentage, conformement a la regle du projet.
+
+\section{Repartition proposee des responsabilites}
+
+\begin{longtable}{p{3.4cm}p{10.6cm}}
+\toprule
+Membre & Domaine de responsabilite propose \\
+\midrule
+\endfirsthead
+\toprule
+Membre & Domaine de responsabilite propose \\
+\midrule
+\endhead
+Salma AIT DADA &
+\textbf{Ingenierie des donnees \& Lakehouse.}
+Conception et mise en oeuvre de l'architecture medallion
+(Bronze/Silver/Gold/Quarantine) sur Delta Lake ; pipeline streaming
+Kafka $\rightarrow$ Bronze $\rightarrow$ Silver avec correctif
+d'idempotence (foreachBatch + anti-jointure) ; generation du
+catalogue de metadonnees et de la lineage ; dashboard metier et
+restauration des KPI. \\
+Ayoub KHERRAF &
+\textbf{Qualite des donnees \& Machine Learning.}
+Definition et application des regles de validation et des gates
+qualite (moteur custom + suite Great Expectations) ; preparation du
+dataset \texttt{synthetic\_v2} ; entrainement et evaluation des
+modeles Spark MLlib (RandomForestClassifier, GBTClassifier) ;
+suivi des experiences et artefacts MLflow ; analyse des metriques
+de risque. \\
+Hamza MOUSSAID &
+\textbf{Orchestration, monitoring \& documentation.}
+Orchestration Airflow (DAG, taches, broker de soumission Spark
+securise) ; mise en place du monitoring Grafana et des datasources ;
+audit securite et conformite RGPD ; redaction de la documentation
+technique, des rapports et des supports de soutenance ; animation
+des tests et de la validation. \\
+\bottomrule
+\end{longtable}
+
+\section{Travaux collaboratifs (non individualisables)}
+
+Les elements suivants ont ete realises en \emph{collaboration} et ne
+sont pas attribues a un membre unique :
+
+\begin{itemize}
+  \item Conception globale de l'architecture Lambda et choix
+        technologiques (Kafka, Debezium, Delta Lake, Spark, Airflow,
+        MLflow, Grafana).
+  \item Integration de bout en bout des composants et resolution des
+        incidents transverses (connectivite reseau, connectors,
+        synchronisation des environnements).
+  \item Campagnes de tests isoles (streaming, reconciliation,
+        quality gates) et maintenance des manifestes SHA-256.
+  \item Redaction collective du present rapport et de la
+        documentation projet.
+\end{itemize}
+
+\section{Validation}
+
+La repartition ci-dessus est une \textbf{proposition} : elle devra
+etre confirmee, ajustee ou rejetee par chaque membre. Aucun pourcentage
+de contribution, aucune date et aucune signature ne sont pre-remplis.
+
+\vspace{10pt}
+\begin{tabular}{p{5.5cm}p{5.5cm}}
+\textbf{Salma AIT DADA} & \textbf{Ayoub KHERRAF} \\
+Signature : \rule{4cm}{0.4pt} & Signature : \rule{4cm}{0.4pt} \\
+Date : \rule{3cm}{0.4pt} & Date : \rule{3cm}{0.4pt} \\
+\multicolumn{2}{c}{\textbf{Hamza MOUSSAID}} \\
+Signature : \rule{4cm}{0.4pt} & \\
+Date : \rule{3cm}{0.4pt} & \\
+\end{tabular}
+

@@ -1,0 +1,14 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=0.9cm and 1.1cm, >=Stealth]
+    \node[cgbox, fill=emsiNavy!10] (dag) {DAG Principal\\(EN PAUSE)};
+    \node[cgbox, right=of dag] (br) {Spark Submit\\Broker};
+    \node[cgbox, right=of br, fill=emsiTeal!12] (sq) {silver\_quality\\(--dry-run)};
+    \node[cgbox, right=of sq] (gb) {Gold Batch\\(Protege)};
+    \draw[cgarrow, dashed] (dag) -- (br);
+    \draw[cgarrow] (br) -- (sq);
+    \draw[cgarrow, dashed] (sq) -- (gb);
+  \end{tikzpicture}
+  \caption{Orchestration Airflow (DAG principal en pause) et broker Spark securise.}
+  \label{fig:airflow_dag}
+\end{figure}

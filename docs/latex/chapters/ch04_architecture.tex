@@ -1,0 +1,67 @@
+\chapter{Architecture technique et environnement}\label{chap:archi}
+
+\section{Stack realisee}
+
+\begin{table}[htbp]
+\centering
+\caption{Composants de la plateforme (versions verifiees)}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Couche & Technologie \\
+\midrule
+Orchestration & Apache Airflow 2.10.4 (LocalExecutor, profil compose) \\
+Message & Apache Kafka 3.7.0, Debezium Connect 2.6 (pgoutput) \\
+Metadonnees & PostgreSQL 16-alpine \\
+Calcul & Apache Spark 4.0.0 (PySpark, local[2]), Delta Lake 4.0.0 \\
+Qualite & Moteur de regles custom + Great Expectations 1.25.0 \\
+Analytique & Spark SQL + \texttt{run\_gold\_kpis.py} (KPI\_1--KPI\_10) \\
+ML & Spark MLlib (RandomForest, GBT), MLflow 2.14.1 \\
+Serving & Dashboard HTML statique, Grafana 11.3.0 + plugin Infinity \\
+Catalogue & Generateur JSON/Markdown depuis les \texttt{\_delta\_log} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Environnement d'execution}
+
+Deux arbres de travail coexistent : le \textbf{depot canonique}
+(\texttt{coldguard-ai}, sources + docs + tests) et le \textbf{stage Spark}
+(\texttt{coldguard\_stage}, monte dans \texttt{spark-jupyter} sous
+\texttt{/home/jovyan/work}). Toute modification de code est synchronisee
+entre les deux arbres et verifiee par comparaison d'empreintes SHA-256 ;
+les assets proteges (tables Delta, topics, runs MLflow, backups) sont
+suivis par un manifeste de 124 fichiers dont l'integrite a ete
+recontrolee a chaque phase (124/124 inchanges a ce jour).
+
+Le conteneur \texttt{spark-jupyter} (image
+\texttt{jupyter/pyspark-notebook:spark-4.0.0}) execute les jobs via
+\texttt{spark-jobs/bin/spark-submit-coldguard.sh} avec les JARs
+Delta/Kafka resolus par Ivy. Le package Python \texttt{mlflow} est
+absent de cet environnement : toute interaction MLflow passe par le
+conteneur \texttt{cg-mlflow} (API REST/CLI).
+
+\section{Reseau et acces}
+
+\begin{itemize}
+  \item \texttt{cg-kafka} est joint par les alias reseau
+        \texttt{kafka} et \texttt{cg-kafka}. Point important : le
+        listener PLAINTEXT annonce \texttt{localhost:9092}, inaccessible
+        depuis les autres conteneurs --- le bootstrap correct est
+        \texttt{kafka:29092} (listener INTERNAL).
+  \item \texttt{spark-jupyter} a ete attache au reseau
+        \texttt{coldguard-ai\_default} par \texttt{docker network connect}
+        (attachement manuel, non persiste dans le compose).
+  \item Les UI (Spark :4040, Kafka-UI :8085, MLflow :5000, Airflow :8088,
+        Grafana :3000) sont exposees en local sans authentification ---
+        acceptable pour une demo, non pour la production.
+\end{itemize}
+
+\section{Securite operationnelle}
+
+Le DAG de production reste \textbf{en pause} ; le broker de soumission
+Spark applique une allowlist stricte, un verrou single-flight, un audit
+log et des timeouts par job ; les ecritures Gold sont protegees par un
+flag explicite. Ces mecanismes sont detailles au
+chapitre~\ref{chap:airflow}.
+
+\input{figures/fig_01_architecture.tex}

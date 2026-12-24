@@ -1,0 +1,50 @@
+\chapter{Restitution : dashboard metier et Grafana}\label{chap:dashboard}
+
+\section{Dashboard metier}
+
+\texttt{dashboards/business\_dashboard.html} est un fichier HTML
+autonome qui lit \texttt{audits/kpi\_report\_latest.json} (copie
+local : \texttt{dashboards/kpi\_report\_latest.json}) via un
+file-picker ou un serveur local. Il affiche :
+
+\begin{itemize}
+  \item cartes KPI : taux de risque eleve, exposition excursion,
+        pire temperature ;
+  \item tableaux par KPI avec valeurs et details ;
+  \item barres de tendance journaliere (KPI\_9) ;
+  \item bandeau explicite \textbf{DONNEES SYNTHETIQUES / DEMO}.
+\end{itemize}
+
+Toutes les valeurs proviennent directement du rapport KPI --- aucune
+donnee n'est fabriquee cote client. Le dashboard est en lecture seule.
+
+\section{Grafana}
+
+Le service \texttt{cg-grafana} (Grafana 11.3.0, profil
+\texttt{monitoring}) expose le dashboard \texttt{coldguard-platform}.
+Quatre datasources Infinity ont ete provisionnees :
+
+\begin{itemize}
+  \item Spark UI (\texttt{:4040}/api/v1/applications) ;
+  \item MLflow API (\texttt{:5000}/api/2.0/mlflow/experiments/list) ;
+  \item Airflow API : le datasource Grafana joint le conteneur
+        \texttt{cg-airflow-webserver} sur son port interne
+        \texttt{:8080} (interface publique hébergée sur
+        \texttt{localhost:8088}, profil compose \texttt{airflow-ui}) ;
+  \item Rapport KPI JSON via \texttt{python -m http.server 8090
+        --directory audits}.
+\end{itemize}
+
+\section{Limites honnetes}
+
+\begin{itemize}
+  \item Spark UI est vide quand aucune application Spark ne tourne ---
+        normal, pas une panne.
+  \item Pas de Prometheus/exporter de metriques applicatives : les
+        panneaux reposent sur les APIs JSON existantes.
+  \item Le panneau KPI necessite le serveur statique :8090 (documente).
+  \item Aucune regle d'alerte Grafana n'a ete configuree au-dela de ce
+        que les APIs exposent.
+\end{itemize}
+
+\input{figures/fig_08_restitution.tex}

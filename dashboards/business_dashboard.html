@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ColdGuard AI — Business Dashboard (Demo)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; background: #0f172a; color: #e2e8f0; }
+  h1 { font-size: 22px; } h2 { font-size: 16px; margin-top: 28px; color: #93c5fd; }
+  .banner { background: #7c2d12; border: 1px solid #f97316; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; }
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px 18px; min-width: 170px; }
+  .card .v { font-size: 24px; font-weight: 700; color: #34d399; }
+  .card .l { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
+  th, td { border: 1px solid #334155; padding: 6px 10px; text-align: left; }
+  th { background: #1e293b; }
+  .bar { height: 14px; background: #38bdf8; border-radius: 3px; display: inline-block; vertical-align: middle; }
+  .meta { color: #64748b; font-size: 12px; margin-top: 24px; }
+  #err { color: #f87171; }
+</style>
+</head>
+<body>
+<h1>ColdGuard AI — Cold-Chain Decision Dashboard</h1>
+<div class="banner">SYNTHETIC / DEMO DATA — values come from Gold Delta tables built from the simulator and synthetic_v2 ML dataset. Not production telemetry.</div>
+<div id="err"></div>
+<div id="freshness"></div>
+<div class="cards" id="cards"></div>
+<div id="sections"></div>
+<div class="meta" id="meta"></div>
+<div style="margin-top:10px">
+  <label style="font-size:13px;color:#94a3b8">Dataset: </label>
+  <select id="ds" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:4px 8px">
+    <option value="kpi_report_latest.json">Canonical (seed demo)</option>
+    <option value="kpi_report_repair_v1.json">Repair v1 (real pipeline)</option>
+  </select>
+</div>
+<input type="file" id="file" accept=".json" style="margin-top:12px;display:none">
+<script>
+const KPI_TITLES = {
+  KPI_1: "Daily shipment volume & duration", KPI_2: "Fleet excursion by truck",
+  KPI_3: "High-risk shipments by zone", KPI_4: "Spoilage-risk distribution",
+  KPI_5: "Per-shipment humidity excursion", KPI_6: "Fleet spoilage risk rate",
+  KPI_7: "Worst trucks (composite)", KPI_8: "Temperature excursion exposure",
+  KPI_9: "Daily spoilage-risk trend", KPI_10: "Telemetry volume & anomalies",
+};
+function esc(s){return String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function table(rows, cols){
+  if(!rows||!rows.length) return '<i>no rows</i>';
+  let h='<table><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>';
+  for(const r of rows) h+='<tr>'+cols.map(c=>'<td>'+esc(r[c])+'</td>').join('')+'</tr>';
+  return h+'</table>';
+}
+function freshness(report){
+  const el=document.getElementById('freshness');
+  const t=Date.parse(report.generated_at_utc||'');
+  if(isNaN(t)){el.innerHTML='';return;}
+  const ageH=(Date.now()-t)/3600000;
+  const color=ageH<24?'#34d399':ageH<168?'#fbbf24':'#f87171';
+  const label=ageH<1?'fresh (<1h)':ageH<24?ageH.toFixed(1)+'h old':(ageH/24).toFixed(1)+'d old';
+  el.innerHTML='<div class="banner" style="background:#1e293b;border-color:'+color+';color:'+color+'">Data freshness: '+esc(report.generated_at_utc)+' — '+label+
+    ' · origin: '+esc(report.data_origin||'unknown')+'</div>';
+}
+function render(report){
+  freshness(report);
+  document.getElementById('meta').textContent =
+    'Source: ' + report.gold_root + ' | generated ' + report.generated_at_utc +
+    ' | tables: ' + Object.entries(report.gold_tables||{}).map(([k,v])=>k+'='+v).join(', ') +
+    ' | origin: ' + report.data_origin;
+  const k6=report.kpis.KPI_6&&report.kpis.KPI_6.data&&report.kpis.KPI_6.data[0];
+  const k8=report.kpis.KPI_8&&report.kpis.KPI_8.data&&report.kpis.KPI_8.data[0];
+  const cards=document.getElementById('cards');
+  if(k6) cards.innerHTML =
+    '<div class="card"><div class="v">'+(parseFloat(k6.high_risk_rate)*100).toFixed(1)+'%</div><div class="l">High-risk shipment rate ('+k6.high_risk_shipments+'/'+k6.total_shipments+')</div></div>'+
+    '<div class="card"><div class="v">'+parseFloat(k6.avg_excursion_rate).toFixed(3)+'</div><div class="l">Mean excursion rate</div></div>'+
+    (k8?'<div class="card"><div class="v">'+(parseFloat(k8.excursion_exposure_rate)*100).toFixed(1)+'%</div><div class="l">Shipments with temp excursion</div></div>':'')+
+    (k8?'<div class="card"><div class="v">'+esc(k8.worst_max_temp_c)+'</div><div class="l">Worst max temperature (°C)</div></div>':'');
+  const sec=document.getElementById('sections');
+  const order=['KPI_9','KPI_1','KPI_2','KPI_3','KPI_4','KPI_7','KPI_5','KPI_8','KPI_10'];
+  for(const k of order){
+    const kpi=report.kpis[k]; if(!kpi) continue;
+    let body;
+    if(k==='KPI_9'&&kpi.data&&kpi.data.length){
+      const max=Math.max(...kpi.data.map(r=>r.shipment_count));
+      body=kpi.data.map(r=>'<div>'+esc(r.date_key)+' — '+r.shipment_count+' shipments, '+r.high_risk_count+' high-risk ('+(parseFloat(r.risk_rate)*100).toFixed(0)+'%) <span class="bar" style="width:'+Math.round(100*r.shipment_count/max)+'px"></span></div>').join('');
+    } else {
+      const rows=(kpi.data||[]).slice(0,20);
+      const cols=rows.length?Object.keys(rows[0]).slice(0,8):[];
+      body=table(rows,cols)+(kpi.row_count>20?'<i>… '+kpi.row_count+' total rows</i>':'');
+    }
+    sec.innerHTML+='<h2>'+k+' — '+esc(KPI_TITLES[k]||kpi.name)+'</h2><div>'+esc(kpi.description||'')+'</div>'+body;
+  }
+}
+function load(name){
+  return fetch(name).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(render)
+   .catch(e=>{document.getElementById('err').textContent='Could not load '+name+' ('+e.message+'). Use the file picker:';
+     const f=document.getElementById('file');f.style.display='block';
+     f.onchange=ev=>{const fr=new FileReader();fr.onload=()=>render(JSON.parse(fr.result));fr.readAsText(ev.target.files[0]);};});
+}
+document.getElementById('ds').onchange=ev=>{document.getElementById('err').textContent='';load(ev.target.value);};
+load('kpi_report_latest.json');
+</script>
+</body>
+</html>

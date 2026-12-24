@@ -1,0 +1,36 @@
+\chapter{Catalogue metadonnees et lineage}\label{chap:catalogue}
+
+\section{Implementation}
+
+\texttt{spark-jobs/ops/generate\_catalog.py} parcourt les
+\texttt{\_delta\_log} de chaque table Delta pour extraire : couche
+(bronze/silver/gold/quarantine), proprietaire, schema, colonnes de
+partitionnement, nombre de fichiers et repartition. Il produit
+\texttt{catalog/data\_catalog.json} et
+\texttt{catalog/DATA\_CATALOG.md}.
+
+\section{Contenu}
+
+Le catalogue recense \textbf{12 datasets} : \texttt{silver/telemetry},
+\texttt{gold/fact\_*} (shipments, spoilage\_risk, telemetry),
+\texttt{gold/dim\_*} (carrier, product, truck, date, geo\_zone) et la
+table de quarantaine de test. Chaque entree documente la provenance
+table-level : source Kafka/Postgres-CDC $\rightarrow$ layer $\rightarrow$ consommateurs
+(KPIs, dashboard, MLflow).
+
+\section{Lineage}
+
+La lineage est \textbf{table-level} uniquement : elle relie chaque
+dataset a ses sources et destinations connues, sans descendre au
+niveau colonne. Elle est generee, pas saisie manuellement --- elle
+reflete l'etat reel des \texttt{\_delta\_log} a l'instant du run.
+
+\section{Limites}
+
+\begin{itemize}
+  \item Pas de serveur de catalogue (OpenMetadata, Amundsen, Unity
+        Catalog) : le catalogue est un snapshot statique.
+  \item Lineage colonne-level absente.
+  \item Le catalogue doit etre regenere apres chaque evolution du
+        lakehouse ; il n'est pas mis a jour en continu.
+\end{itemize}

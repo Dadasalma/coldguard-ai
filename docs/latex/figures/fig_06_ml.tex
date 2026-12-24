@@ -1,0 +1,16 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=0.9cm and 1.1cm, >=Stealth]
+    \node[cgbox] (d) {600 Expeditions\\Synthetiques};
+    \node[cgbox, right=of d] (sp) {Split 494 Train /\\106 Test};
+    \node[cgbox, right=of sp, fill=emsiBlue!12] (tr) {Spark MLlib\\RF \& GBT};
+    \node[cgbox, right=of tr, fill=emsiTeal!12] (ev) {Evaluation\\AUC \& Rappel};
+    \node[cgbox, below=of tr] (mf) {MLflow 2.14\\(36/36 artefacts)};
+    \draw[cgarrow] (d) -- (sp);
+    \draw[cgarrow] (sp) -- (tr);
+    \draw[cgarrow] (tr) -- (ev);
+    \draw[cgarrow] (tr) -- (mf);
+  \end{tikzpicture}
+  \caption{Pipeline ML : preparation, entrainement, evaluation et suivi MLflow.}
+  \label{fig:pipeline_ml}
+\end{figure}

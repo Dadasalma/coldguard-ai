@@ -1,0 +1,26 @@
+apiVersion: 1
+datasources:
+  - name: spark-ui-json
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    url: http://spark-jupyter:4040
+    isDefault: false
+    editable: true
+  - name: mlflow-json
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    url: http://cg-mlflow:5000
+    isDefault: false
+    editable: true
+  - name: airflow-json
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    url: http://cg-airflow-webserver:8080
+    isDefault: false
+    editable: true
+  - name: kpi-report-json
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    url: http://host.docker.internal:8090
+    isDefault: true
+    editable: true

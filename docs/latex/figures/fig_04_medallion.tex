@@ -1,0 +1,14 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=1.0cm and 1.2cm, >=Stealth]
+    \node[cgbox, fill=emsiNavy!10] (b) {Bronze\\(append-only)};
+    \node[cgbox, right=of b, fill=emsiBlue!12] (s) {Silver\\(telemetry, v0)};
+    \node[cgbox, right=of s, fill=emsiTeal!15] (g) {Gold\\(fact\_telemetry)};
+    \node[cgbox, below=of s, fill=red!8, draw=red!50!black] (q) {Quarantine\\(partition/offset)};
+    \draw[cgarrow] (b) -- (s);
+    \draw[cgarrow] (s) -- (g);
+    \draw[cgarrow, dashed] (s) -- (q);
+  \end{tikzpicture}
+  \caption{Architecture Medaillon Delta Lake et canal de quarantaine.}
+  \label{fig:medallion}
+\end{figure}

@@ -1,0 +1,15 @@
+{
+  "name": "coldguard-postgres-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "coldguard",
+    "database.password": "${env:POSTGRES_PASSWORD}",
+    "database.dbname": "coldguard_db",
+    "topic.prefix": "coldguard_cdc",
+    "table.include.list": "public.carriers,public.products,public.trucks,public.shipments",
+    "plugin.name": "pgoutput",
+    "publication.autocreate.mode": "filtered"
+  }
+}
