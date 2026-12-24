@@ -57,9 +57,10 @@ for it in [
     "résiduel — tous listés comme écarts assumés.",
     "Le catalogue est présenté comme régénéré sur les tables physiques "
     "(32 datasets) avec lignage honnête seed vs pipeline.",
-    "La fiche de répartition signale la divergence trinôme (cahier des "
-    "charges + fiche initiale : 3 membres) vs support de soutenance "
-    "(4 noms, ajout d'Anass KHATTAB marqué « à confirmer »).",
+    "Composition du groupe arrêtée à quatre membres officiels "
+    "(Salma AIT DADA, Ayoub KHERRAF, Hamza MOUSSAID, Anass KHATTAB), "
+    "approuvée par l'encadrant ; contributions individuelles validées "
+    "par l'équipe et reportées sans modification.",
 ]:
     doc.add_paragraph(it, style="List Bullet")
 
@@ -79,14 +80,14 @@ for it in [
 
 doc.add_heading("4. Incertitudes restantes", level=2)
 for it in [
-    "Composition du groupe : 4 membres confirmés par l'équipe vs "
-    "trinôme exigé par le cahier des charges — validation académique "
-    "requise avant dépôt.",
+    "Composition du groupe : quatre membres officiels approuvés par "
+    "l'encadrant (Salma AIT DADA, Ayoub KHERRAF, Hamza MOUSSAID, Anass "
+    "KHATTAB) — plus aucun écart à signaler.",
     "Année universitaire 2026–2027 reprise de la fiche initiale ; à "
     "confirmer si l'année réelle diffère.",
-    "Aucun dépôt Git n'existe : l'attribution individuelle des "
-    "contributions repose sur la documentation, pas sur l'historique "
-    "de commits.",
+    "Dépôt GitHub créé (github.com/Dadasalma/coldguard-ai) et premier "
+    "commit poussé ; l'historique Git débutne à ce commit, l'attribution "
+    "individuelle repose donc sur la validation de l'équipe.",
     "Captures d'écran non intégrées (non vérifiées visuellement) ; le "
     "rapport référence les artefacts JSON/MLflow à la place.",
     "Le sommaire et la pagination Word sont corrects à l'export PDF ; "
@@ -96,8 +97,9 @@ for it in [
 
 doc.add_heading("5. Informations nécessitant confirmation de l'équipe", level=2)
 for it in [
-    "Écart trinôme (exigé) vs 4 membres (équipe réelle) — à faire "
-    "valider par l'encadrant ; page de garde déjà alignée sur 4 noms.",
+    "Signatures et dates de la fiche de répartition (champs volontairement "
+    "vides) ; composition à quatre membres déjà approuvée par "
+    "l'encadrant.",
     "Encadrant exact (Mme Lamia KARIM repris de la fiche initiale).",
     "Signatures et dates de la fiche de répartition.",
     "Éventuelle validation du sujet par l'administration (non trouvée "

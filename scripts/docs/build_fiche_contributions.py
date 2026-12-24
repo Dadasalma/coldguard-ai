@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 """Build Fiche_Repartition_Contributions_Final.docx — standalone sheet.
 
-Roster: FOUR confirmed members (user-validated 2026-12-24). The cahier
-des charges requires a trinôme — the 4-member roster is explicitly flagged
-for academic confirmation. Contributions are the team-validated scopes.
+Roster: FOUR official members, composition approved by the supervising
+teacher. Contributions are the team-validated scopes.
 No percentages, no signatures, no dates.
 """
 import os
@@ -93,8 +92,8 @@ table(
          "(cahier des charges « Processus Décisionnel BigData »)"],
         ["Année universitaire", "2026–2027"],
         ["Encadrant", "Mme Lamia KARIM"],
-        ["Statut", "Document de travail — en attente de confirmation et "
-         "de signatures"],
+        ["Statut", "Composition à quatre membres approuvée par "
+         "l'encadrant — signatures à compléter"],
     ],
     widths=[4.5, 11.5], font=9.5,
 )
@@ -103,14 +102,10 @@ table(
 p()
 np_ = doc.add_paragraph()
 nr = np_.add_run(
-    "[ATTENTION] Écart avec le cahier des charges — composition du groupe : "
-    "le cahier des charges exige un trinôme (3 membres), alors que l'équipe "
-    "compte quatre membres confirmés (Salma AIT DADA, Ayoub KHERRAF, "
-    "Hamza MOUSSAID, Anass KHATTAB). Cette divergence doit être validée "
-    "académiquement auprès de l'encadrant avant le dépôt officiel ; la "
-    "présente fiche documente l'équipe réelle en quatre membres sans "
-    "revendiquer la conformité au format trinôme.")
-nr.font.size = Pt(9.5); nr.bold = True; nr.font.color.rgb = ORANGE
+    "Composition du groupe : quatre membres officiels — Salma AIT DADA, "
+    "Ayoub KHERRAF, Hamza MOUSSAID et Anass KHATTAB — composition "
+    "approuvée par l'encadrant.")
+nr.font.size = Pt(9.5); nr.bold = True
 np_.paragraph_format.space_after = Pt(6)
 
 # ---------- table ----------
@@ -190,9 +185,10 @@ p(
 # ---------- signatures ----------
 h1("4. Validation et signatures")
 p(
-    "La présente fiche est une proposition de répartition. Elle devra être "
-    "confirmée, ajustée ou rejetée par chaque membre. Les champs "
-    "signature et date sont volontairement laissés vides.",
+    "La présente fiche récapitule la répartition des contributions de "
+    "l'équipe officielle à quatre membres, approuvée par l'encadrant. "
+    "Les champs signature et date sont volontairement laissés vides "
+    "pour signature manuscrite.",
     size=10
 )
 table(

@@ -120,8 +120,8 @@ p("Année universitaire : 2026–2027", align=WD_ALIGN_PARAGRAPH.CENTER, space_a
 p("Encadrant : Mme Lamia KARIM", align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
 p("Membres du groupe : Salma AIT DADA — Ayoub KHERRAF — Hamza MOUSSAID — Anass KHATTAB",
   align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
-p("(composition à 4 membres — le cahier des charges exige un trinôme ; "
-  "validation académique requise — voir fiche de répartition)",
+p("(composition à quatre membres approuvée par l'encadrant — "
+  "voir fiche de répartition des contributions)",
   italic=True, size=9.5, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
 p("Date : décembre 2026", align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
 
@@ -858,11 +858,10 @@ bullets([
 h1("Annexe B — Fiche de répartition des contributions (résumé)")
 p(
     "La fiche complète et signable est fournie en document standalone "
-    "Fiche_Repartition_Contributions_Final. Composition : quatre membres "
-    "confirmés par l'équipe — Salma AIT DADA, Ayoub KHERRAF, Hamza "
-    "MOUSSAID, Anass KHATTAB. Écart signalé : le cahier des charges "
-    "exige un trinôme ; cette composition à quatre doit être validée "
-    "académiquement. Aucune signature ni date n'est pré-remplie.",
+    "Fiche_Repartition_Contributions_Final. Composition officielle : "
+    "quatre membres — Salma AIT DADA, Ayoub KHERRAF, Hamza MOUSSAID et "
+    "Anass KHATTAB — approuvée par l'encadrant. Aucune signature ni "
+    "date n'est pré-remplie.",
     size=10,
 )
 table(
